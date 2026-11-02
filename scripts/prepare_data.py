@@ -197,45 +197,6 @@ def main():
                 if any(k in p.name for k in ("explor", "report", "judg")) and p.name not in z.namelist():
                     z.write(p, p.name)
 
-    # A self-contained source download keeps the code accessible even when
-    # the paper's anonymous repository requires authorization.
-    bundle_readme = """# LongChang — Anonymous source bundle
-
-Implementation accompanying 'Can LLMs Uncover Hidden Physical Laws through Free Exploration?'.
-
-This archive contains the framework's Python sources, the base scenes and
-dependency list. API credentials, machine-specific launchers and run logs
-are not included. Sources are a snapshot of the current implementation;
-paper results use the frozen evaluations documented on the project page.
-
-## Getting started
-
-Use Python 3.12 or later in a virtual environment:
-
-```bash
-python -m pip install -r requirements.txt
-python longchang/run.py --help
-python longchang/run.py list --benchmark scenes/base_15.json --ids-only
-```
-
-The list command does not call a model. For model-backed experiments,
-provide your own BASE_URL, API_KEY, MODEL, JUDGE_MODEL and BUILD_REVIEW_MODEL
-environment variables. See each command's --help for its options.
-
-The MuJoCo environment, action interface, apparatus support, explorer,
-evaluation and scene evolution code are in longchang/. Prompts are in
-longchang/prompts/. The paper's 15 base worlds are in scenes/base_15.json.
-"""
-    bundle_files = sorted((ROOT / "longchang").rglob("*.py"))
-    bundle_files += [ROOT / "requirements.txt", ROOT / "scenes/base.json", ROOT / "scenes/base_15.json"]
-    with zipfile.ZipFile(SITE / "downloads/longchang-source.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("LongChang/README.md", bundle_readme)
-        for path in bundle_files:
-            text = path.read_text()
-            assert not re.search(r"/root/|/Users/|/home/", text), path
-            z.writestr("LongChang/" + str(path.relative_to(ROOT)), text)
-        z.writestr("LongChang/replay.py", (SITE / "downloads/replays/replay.py").read_text())
-
     data = dict(models=models, scenes=scenes, controlled=controlled, evolution=evolution,
                 evidence=public_evidence,
                 setup={"models": 12, "scenes": 15, "repeats": 3, "episodes": 540,

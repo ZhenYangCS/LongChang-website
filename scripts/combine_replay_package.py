@@ -1,11 +1,11 @@
-"""Combine an existing verified replay archive with the website's playback code."""
+"""Repackage verified BIN recordings and a README, excluding all source files."""
 
 import argparse
 import hashlib
 from pathlib import Path
 import zipfile
 
-from package_replays import CODE, README, member
+from package_replays import README, member
 
 
 def sha256(path):
@@ -25,20 +25,18 @@ def main():
     args = parser.parse_args()
     if sha256(args.source) != args.source_sha256:
         raise ValueError("Source archive checksum mismatch")
-    with zipfile.ZipFile(CODE) as code:
-        files = {name.replace("LongChang/", "LongChang-replays/", 1): code.read(name)
-                 for name in code.namelist() if name != "LongChang/README.md"}
     with zipfile.ZipFile(args.source) as source, zipfile.ZipFile(args.output, "x") as output:
         replays = [name for name in source.namelist() if name.endswith("/replay.bin")]
         if len(replays) != 540 or len(set(replays)) != 540:
             raise ValueError("Expected 540 distinct replay files")
         member(output, "LongChang-replays/README.md", README.read_bytes())
-        for name, payload in sorted(files.items()):
-            member(output, name, payload, compress=True)
         for name in replays:
             member(output, name, source.read(name))
     if sha256(args.output) != args.expected_sha256:
         raise ValueError("Combined archive differs from the locally verified package")
+    with zipfile.ZipFile(args.output) as output:
+        if set(output.namelist()) != {"LongChang-replays/README.md", *replays} or len(output.namelist()) != 541:
+            raise ValueError("The data archive contains unexpected files")
     print(f"Verified combined archive: {args.output.stat().st_size} bytes; SHA-256 {args.expected_sha256}")
 
 

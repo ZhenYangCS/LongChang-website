@@ -1,6 +1,6 @@
 # LongChang project page
 
-主结果下载区使用 JSON records、Summaries 和 Replay package 三个入口。Replay package 是一个完整 ZIP，包含全部 540 次主实验的 BIN、精简英文 README、回放入口及所需源码，解压后即可按说明安装依赖并回放。大型 `LongChang-replays.zip` 存放在网站仓库的 GitHub Release `replay-data-v1`，不进入 Pages 发布目录；所有入口均为普通链接，点击后才下载。发布副本仅删除两处 `report_retry.source` 的本机绝对路径，原始存档与全部仿真状态保留。打包命令为 `python scripts/package_replays.py --output /path/outside/site/LongChang-replays.zip`。
+主结果下载区使用 JSON records、Summaries 和 Replay package 三个入口。Replay package 仅包含 README 和 540 份 BIN，按场景、模型和运行次数组织，不附带框架源码、回放程序或依赖文件。大型 ZIP 存放于网站仓库 Release，点击后才下载。发布副本仅删除两处 report_retry.source 的本机绝对路径，原始存档与全部仿真状态保留。
 
 纯静态英文论文主页；作者区可独立切换为匿名形式，可直接部署到 GitHub Pages，线上不需要 Python 服务、API key 或后端。部署步骤见 [PAGES.md](PAGES.md)，已同时提供独立站点仓库和当前目录结构的 GitHub Actions 配置，仅手动运行工作流才会部署，普通推送不会上线。
 

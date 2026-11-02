@@ -28,7 +28,6 @@ jobs:
           sparse-checkout: |
             scripts
             downloads/replays
-            downloads/longchang-source.zip
           sparse-checkout-cone-mode: false
       - name: Download existing BIN archive
         env:

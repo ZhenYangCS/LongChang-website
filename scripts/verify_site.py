@@ -107,9 +107,8 @@ def main():
                 assert [row[key] for key in fields]==expected,(label,row['name'])
     with zipfile.ZipFile(SITE/'downloads/prompts.zip') as z:
         assert {'exploration.txt','report.txt','report_judge.txt'}.issubset(z.namelist())
-    with zipfile.ZipFile(SITE/'downloads/longchang-source.zip') as z:
-        assert {'LongChang/README.md','LongChang/longchang/run.py','LongChang/scenes/base_15.json'}.issubset(z.namelist())
-        assert all('.git/' not in name and '__pycache__/' not in name for name in z.namelist())
+    assert not (SITE/'downloads/longchang-source.zip').exists(), 'Framework source must not be published as a download'
+    assert not (SITE/'downloads/replays/replay.py').exists(), 'Replay package must contain data only'
     # Public data has no local machine paths or request credentials.
     for folder in ['data','downloads']:
         for path in (SITE/folder).glob('*'):
