@@ -14,6 +14,7 @@ ROOT = SITE.parent
 BASE = ROOT / "runs/main-15-20260930-022640-2180080"
 SOURCE = ROOT / "ACL/non_submission/materials/results/sources/gpt_6_1_sol_episodes.csv"
 README = SITE / "downloads/replays/README.md"
+CODE = SITE / "downloads/longchang-source.zip"
 SENSITIVE = {
     "apikey", "accesstoken", "refreshtoken", "authorization", "password",
     "clientsecret", "secretkey", "privatekey", "cookie", "setcookie",
@@ -100,8 +101,24 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     cleaned_count = 0
     checks = []
+    with zipfile.ZipFile(CODE) as source_bundle:
+        code_files = {}
+        for name in source_bundle.namelist():
+            if name == "LongChang/README.md" or name.endswith("/"):
+                continue
+            relative = Path(name).relative_to("LongChang")
+            if ".." in relative.parts:
+                raise ValueError("Unexpected source archive path")
+            payload = source_bundle.read(name)
+            if PRIVATE_TEXT.search(payload.decode("utf-8")):
+                raise ValueError("Private path or credential pattern in playback code")
+            code_files[f"LongChang-replays/{relative.as_posix()}"] = payload
+    if not {"LongChang-replays/replay.py", "LongChang-replays/requirements.txt"}.issubset(code_files):
+        raise ValueError("Playback code or dependencies are missing")
     with zipfile.ZipFile(output, "x") as bundle:
         member(bundle, "LongChang-replays/README.md", README.read_bytes())
+        for name, payload in sorted(code_files.items()):
+            member(bundle, name, payload, compress=True)
         for index, row in enumerate(rows, 1):
             scene = BASE / row["scene"]
             models = {p.name.lower(): p for p in scene.iterdir() if p.is_dir()}
@@ -120,7 +137,7 @@ def main():
             if index % 100 == 0 or index == len(rows):
                 print(f"Packaged {index}/540", flush=True)
     with zipfile.ZipFile(output) as bundle:
-        if len(bundle.namelist()) != 541 or bundle.testzip() is not None:
+        if len(bundle.namelist()) != 541 + len(code_files) or len(set(bundle.namelist())) != len(bundle.namelist()) or bundle.testzip() is not None:
             raise ValueError("Release archive verification failed")
     audit = output.with_suffix(".audit.json")
     audit.write_text(json.dumps({"runs": checks, "sanitized": cleaned_count}, indent=2) + "\n")
