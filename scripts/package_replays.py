@@ -14,6 +14,7 @@ ROOT = SITE.parent
 BASE = ROOT / "runs/main-15-20260930-022640-2180080"
 SOURCE = ROOT / "ACL/non_submission/materials/results/sources/gpt_6_1_sol_episodes.csv"
 README = SITE / "downloads/replays/README.md"
+VIEWER = SITE / "downloads/replays/replay.py"
 SENSITIVE = {
     "apikey", "accesstoken", "refreshtoken", "authorization", "password",
     "clientsecret", "secretkey", "privatekey", "cookie", "setcookie",
@@ -102,6 +103,7 @@ def main():
     checks = []
     with zipfile.ZipFile(output, "x") as bundle:
         member(bundle, "LongChang-replays/README.md", README.read_bytes())
+        member(bundle, "LongChang-replays/replay.py", VIEWER.read_bytes(), compress=True)
         for index, row in enumerate(rows, 1):
             scene = BASE / row["scene"]
             models = {p.name.lower(): p for p in scene.iterdir() if p.is_dir()}
@@ -120,8 +122,8 @@ def main():
             if index % 100 == 0 or index == len(rows):
                 print(f"Packaged {index}/540", flush=True)
     with zipfile.ZipFile(output) as bundle:
-        expected = {"LongChang-replays/README.md", *(r["path"] for r in checks)}
-        if set(bundle.namelist()) != expected or len(bundle.namelist()) != 541 or bundle.testzip() is not None:
+        expected = {"LongChang-replays/README.md", "LongChang-replays/replay.py", *(r["path"] for r in checks)}
+        if set(bundle.namelist()) != expected or len(bundle.namelist()) != 542 or bundle.testzip() is not None:
             raise ValueError("Release archive verification failed")
     audit = output.with_suffix(".audit.json")
     audit.write_text(json.dumps({"runs": checks, "sanitized": cleaned_count}, indent=2) + "\n")

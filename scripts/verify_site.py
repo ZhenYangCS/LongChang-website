@@ -108,7 +108,11 @@ def main():
     with zipfile.ZipFile(SITE/'downloads/prompts.zip') as z:
         assert {'exploration.txt','report.txt','report_judge.txt'}.issubset(z.namelist())
     assert not (SITE/'downloads/longchang-source.zip').exists(), 'Framework source must not be published as a download'
-    assert not (SITE/'downloads/replays/replay.py').exists(), 'Replay package must contain data only'
+    import ast
+    viewer = ast.parse((SITE/'downloads/replays/replay.py').read_text())
+    imports = {name.name.split('.')[0] for node in ast.walk(viewer) if isinstance(node, ast.Import) for name in node.names}
+    imports.update(node.module.split('.')[0] for node in ast.walk(viewer) if isinstance(node, ast.ImportFrom))
+    assert imports <= {'argparse','json','pathlib','threading','time','zipfile','mujoco','numpy'}, 'Viewer must be independent of framework source'
     # Public data has no local machine paths or request credentials.
     for folder in ['data','downloads']:
         for path in (SITE/folder).glob('*'):

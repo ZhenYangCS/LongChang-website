@@ -1,11 +1,11 @@
-"""Repackage verified BIN recordings and a README, excluding all source files."""
+"""Package verified BINs, README and a standalone viewer; exclude framework source."""
 
 import argparse
 import hashlib
 from pathlib import Path
 import zipfile
 
-from package_replays import README, member
+from package_replays import README, VIEWER, member
 
 
 def sha256(path):
@@ -30,12 +30,13 @@ def main():
         if len(replays) != 540 or len(set(replays)) != 540:
             raise ValueError("Expected 540 distinct replay files")
         member(output, "LongChang-replays/README.md", README.read_bytes())
+        member(output, "LongChang-replays/replay.py", VIEWER.read_bytes(), compress=True)
         for name in replays:
             member(output, name, source.read(name))
     if sha256(args.output) != args.expected_sha256:
         raise ValueError("Combined archive differs from the locally verified package")
     with zipfile.ZipFile(args.output) as output:
-        if set(output.namelist()) != {"LongChang-replays/README.md", *replays} or len(output.namelist()) != 541:
+        if set(output.namelist()) != {"LongChang-replays/README.md", "LongChang-replays/replay.py", *replays} or len(output.namelist()) != 542:
             raise ValueError("The data archive contains unexpected files")
     print(f"Verified combined archive: {args.output.stat().st_size} bytes; SHA-256 {args.expected_sha256}")
 
