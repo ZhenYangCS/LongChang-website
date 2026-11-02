@@ -2,6 +2,12 @@
 # Package prebuilt static files; optionally replace the isolated author block.
 set -euo pipefail
 site_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+for forbidden in downloads/longchang-source.zip downloads/replays/longchang; do
+  if [[ -e "$site_root/$forbidden" ]]; then
+    printf '%s\n' 'Refusing to publish a framework source download.' >&2
+    exit 1
+  fi
+done
 anonymous=false
 if [[ "${1:-}" == '--anonymous' ]]; then
   anonymous=true
