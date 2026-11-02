@@ -234,6 +234,7 @@ longchang/prompts/. The paper's 15 base worlds are in scenes/base_15.json.
             text = path.read_text()
             assert not re.search(r"/root/|/Users/|/home/", text), path
             z.writestr("LongChang/" + str(path.relative_to(ROOT)), text)
+        z.writestr("LongChang/replay.py", (SITE / "downloads/replays/replay.py").read_text())
 
     data = dict(models=models, scenes=scenes, controlled=controlled, evolution=evolution,
                 evidence=public_evidence,
