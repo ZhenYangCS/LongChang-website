@@ -1,0 +1,24 @@
+:is(#atlas-physics-view,#evo-demo-view) .video-data {
+  flex:0 0 auto; height:148px; min-height:148px; margin:0; padding:6px 10px 5px;
+  border:0; border-top:1px solid #dce7df; border-radius:0; background:#fbfdfb;
+}
+#atlas-physics-view .video-data .physics-readout { display:none; }
+#atlas-physics-view #oracle-chart-wrap { margin:0; padding:0; border:0; background:none; }
+.video-data .video-data-heading {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:1px 10px;
+  margin:0; padding:0; color:#486556; font:500 11px/14px var(--sans);
+}
+#atlas-physics-view #oracle-chart-legend { grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; gap:3px 12px; font:400 10.5px/14px var(--sans); }
+#atlas-physics-view #oracle-signal { font:500 11px/14px var(--sans); }
+.video-data .video-data-clock { margin:0; padding:0; white-space:nowrap; font:500 11px/14px var(--sans); font-variant-numeric:tabular-nums; color:#254f46; }
+#atlas-physics-view #oracle-chart,#evo-demo-view #evo-demo-chart { display:block; width:100%; height:90px; max-height:none; margin:2px 0 0; }
+#atlas-physics-view #oracle-chart { height:106px; }
+#worlds .physics-video-frame[data-camera=fixed] { cursor:default; touch-action:auto; }
+#evo-demo-view .video-data { height:118px; min-height:118px; }
+#evo-demo-view .video-data:has(button:not([hidden])) { height:142px; }
+#evo-demo-view #evo-chart-status { font:500 11px/14px var(--sans); }
+#evo-demo-view #evo-demo-chart text { font:12px var(--sans); fill:#71867c; }
+.video-time-marker { color:#254f46; pointer-events:none; }
+.video-time-halo { stroke:#fbfdfb; stroke-width:4; fill:none; vector-effect:non-scaling-stroke; }
+.video-time-line { stroke:currentColor; stroke-width:1.7; fill:none; vector-effect:non-scaling-stroke; }
+.video-time-head { fill:currentColor; }

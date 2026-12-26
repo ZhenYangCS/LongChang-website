@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9f6">
+  <meta name="description" content="LongChang tests whether 12 language models can discover hidden physical laws through free exploration. The highest mean discovery rate is 38.9%.">
+  <meta property="og:title" content="LongChang — Can LLMs Uncover Hidden Physical Laws through Free Exploration?">
+  <meta property="og:description" content="12 language models explore 15 simulated worlds. GPT-6-Astra reaches a mean discovery rate of 38.9%. The other models reach at most 13.5%.">
+  <meta property="og:image" content="assets/images/social-card.png">
+  <meta property="og:type" content="website">
+  <title>LongChang — Can LLMs Uncover Hidden Physical Laws through Free Exploration?</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <link rel="stylesheet" href="assets/clarity.css">
+  <link rel="stylesheet" href="assets/hero.css">
+  <link rel="stylesheet" href="assets/demo-model.css">
+  <link rel="stylesheet" href="assets/framework.css">
+  <link rel="stylesheet" href="assets/scene-trajectories.css">
+  <link rel="stylesheet" href="assets/results.css">
+  <link rel="stylesheet" href="assets/comparisons.css">
+  <link rel="stylesheet" href="assets/discovery.css">
+  <link rel="stylesheet" href="assets/case-films.css">
+  <link rel="stylesheet" href="assets/evolution.css">
+  <link rel="stylesheet" href="assets/chapters.css">
+  <link rel="stylesheet" href="assets/compact-model.css">
+  <link rel="stylesheet" href="assets/video-data.css">
+  <link rel="stylesheet" href="assets/scene-layout.css">
+  <script src="assets/resources.js" defer></script>
+  <script src="assets/logo.js" defer></script>
+  <script src="data/paper.js" defer></script>
+  <script src="data/discoveries.js" defer></script>
+  <script src="data/scene-index.js" defer></script>
+  <script src="data/evolution-media.js" defer></script>
+  <script src="data/oracles.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/results.js" defer></script>
+  <script src="assets/comparisons.js" defer></script>
+  <script src="assets/discovery.js" defer></script>
+  <script src="assets/case-films.js" defer></script>
+  <script src="assets/scene-player.js" defer></script>
+  <script src="assets/framework.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+  <script src="assets/oracle-math.js" defer></script>
+  <script src="assets/model-options.js" defer></script>
+  <script src="assets/evolution-model.js" defer></script>
+  <script src="assets/evolution.js" defer></script>
+  <script src="assets/atlas.js" defer></script>
+  <script src="assets/model-interaction.js" defer></script>
+  <script src="assets/scene-zoom.js" defer></script>
+  <script src="assets/physics.js" defer></script>
+  <script src="assets/scene-trajectories.js" defer></script>
+  <script src="assets/scene-live.js" defer></script>
+  <script src="assets/oracle.js" defer></script>
+  <script src="assets/room.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="hero container publication-hero" aria-labelledby="hero-title" aria-describedby="paper-title">
+      <div class="hero-copy">
+        <p class="hero-name-origin">Named for Wang Yangming’s Longchang awakening (<span lang="zh-Hans">龙场悟道</span>, 1508).</p>
+        <h1 id="hero-title"><svg class="hero-logo longchang-logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mark-glass" x2="1" y2="1"><stop stop-color="#f6fcfa"/><stop offset="1" stop-color="#dceceb"/></linearGradient><radialGradient id="mark-red" cx="30%" cy="25%" r="75%"><stop stop-color="#ffd3ba"/><stop offset=".42" stop-color="#d97861"/><stop offset="1" stop-color="#a53f36"/></radialGradient><radialGradient id="mark-blue" cx="30%" cy="25%" r="75%"><stop stop-color="#cce4f9"/><stop offset=".42" stop-color="#6d9fc6"/><stop offset="1" stop-color="#365d85"/></radialGradient></defs><path d="M20 3 36 12v17L20 38 4 29V12Z" fill="url(#mark-glass)" stroke="#315e68" stroke-width="1.3"/><path d="m4 12 16 9 16-9M20 21v17" fill="none" stroke="#527c80" stroke-width="1.1"/><g class="logo-eye"><circle cx="13" cy="24" r="4.4" fill="url(#mark-red)"/><g class="logo-gaze"><ellipse cx="13.3" cy="24" rx=".85" ry="2.25" fill="#66322e" opacity=".85"/></g><circle cx="11.6" cy="22.5" r="1" fill="#fff" opacity=".8"/></g><g class="logo-eye"><circle cx="27" cy="24" r="4.4" fill="url(#mark-blue)"/><g class="logo-gaze"><ellipse cx="26.7" cy="24" rx=".85" ry="2.25" fill="#263f5b" opacity=".85"/></g><circle cx="25.6" cy="22.5" r="1" fill="#fff" opacity=".8"/></g></svg><span class="title-accent">LongChang</span></h1>
+        <p id="paper-title" class="paper-title">Can LLMs Uncover Hidden Physical Laws through Free Exploration?</p>
+        <div class="hero-authors" id="author-block" aria-label="Authors and affiliations">
+          <p class="hero-author-list">
+            <span><a data-author-name href="https://zhenyangcs.github.io/">Zhen Yang</a><sup>1</sup></span>
+            <span><a data-author-name href="https://encounter1997.github.io/">Wen Wang</a><sup>3</sup></span>
+            <span><a data-author-name href="https://xander23333.github.io/">Xander Xu</a><sup>2*</sup></span>
+            <span><a data-author-name href="https://www.yingcong.me/">Ying-Cong Chen</a><sup>1,4*</sup></span>
+          </p>
+          <div class="hero-author-details">
+            <p class="hero-affiliations">
+              <span><sup>1</sup><span data-author-affiliation>HKUST(GZ)</span></span>
+              <span><sup>2</sup><span data-author-affiliation>Alibaba Group</span></span>
+              <span><sup>3</sup><span data-author-affiliation>ZJU</span></span>
+              <span><sup>4</sup><span data-author-affiliation>HKUST</span></span>
+            </p>
+            <p class="hero-correspondence"><sup>*</sup>Co-corresponding authors</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="https://arxiv.org/abs/2610.37649" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3V17.5H5zM12 2.5v4h3M8 10h4M8 13h4"/></svg>Paper</a>
+          <a class="button" href="https://github.com/EnVision-Research/LongChang" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6-4 4 4 4m8-8 4 4-4 4M11.5 4l-3 12"/></svg>Code</a>
+          <a class="button" href="#bibtex"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H5a2 2 0 0 0-2 2v3l-1 2 1 2v3a2 2 0 0 0 2 2h2M13 3h2a2 2 0 0 1 2 2v3l1 2-1 2v3a2 2 0 0 1-2 2h-2"/></svg>BibTeX</a>
+        </div>
+      </div>
+      <figure class="motion-hero" aria-label="Animated overview of four altered physical laws" hidden>
+        <div class="motion-overline"><span><i></i> THE PHYSICS OF DISCOVERY</span><span id="hero-scene-index">SCENE 07</span></div>
+        <div class="motion-artboard"><svg id="hero-motion" viewBox="0 0 640 440" role="img" aria-label="Two identical balls bounce differently on red and blue surfaces"></svg></div>
+        <figcaption class="motion-caption"><div><span id="hero-motion-kicker">01 / TILE REBOUNDS</span><h2 id="hero-motion-title">Tile rebounds</h2><p id="hero-motion-caption">Release two identical balls from the same height.</p></div><button id="hero-motion-toggle" class="round-control" aria-label="Pause overview animation">Ⅱ</button></figcaption>
+        <div class="motion-selector" id="hero-motion-selector" role="group" aria-label="Choose a law illustration"></div>
+        <div class="motion-footnote"><span>Law illustrations · idealized motion</span><button data-open-presentation>Open the motion atlas <span aria-hidden="true">↗</span></button></div>
+      </figure>
+      <div class="hero-overview container">
+      <section id="overview" class="hero-summary" aria-labelledby="overview-title">
+        <h2 id="overview-title">Abstract</h2>
+        <p>Scientific discovery often begins with an unexpected observation. If heavier objects fall more slowly, can large language models (LLMs) notice the anomaly, ask why it happens, and discover the law through experiments without being told what to investigate?</p>
+        <p>LongChang is a fully automated framework that creates simulated worlds with one or more altered physical laws. LLM explorers manipulate objects and build experimental apparatus to investigate their own questions without hints about the hidden laws.</p>
+        <p>LLM agents generate and review scenes, assess apparatus designs, and evaluate reports against the hidden laws and exploration records. A discovery requires a correct account of the law and experimental support for every reported claim. LongChang uses difficulties encountered during exploration to design more challenging scenes.</p>
+        <p>We evaluated 12 models across 15 base scenes. On the 14 scenes with altered laws, GPT-6-Astra achieved the highest mean discovery rate at <strong>38.9%</strong>. The other 11 models scored at most <strong>13.5%</strong>.</p>
+      </section>
+      <figure class="paper-hero-art" id="interactive-figure" aria-describedby="room-hint">
+        <div class="hero-room-view">
+        <div id="room-stage" class="room-stage"><img id="room-still" src="assets/images/glass-world.webp" alt="Figure 1: a glass room with a pendulum, balance, red ball and blue ball" width="1250" height="1222" fetchpriority="high"></div>
+        </div>
+        <figcaption class="room-caption"><div class="room-tools" role="group" aria-label="Interact with the world"><button data-room-mode="push" aria-pressed="false">Push</button><button data-room-mode="drag" aria-pressed="true">Drag</button><button data-room-mode="view" aria-pressed="false">Rotate</button><button id="room-reset" aria-label="Reset the world">↺</button></div><span id="room-hint" role="status">Drag an object up to lift; release to drop.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section id="worlds" class="section container atlas-section chapter" aria-labelledby="worlds-title">
+      <div class="section-heading chapter-heading"><h2 id="worlds-title">Explore the Worlds</h2></div>
+      <div class="scene-workspace">
+      <aside class="scene-index" aria-label="Scene guide from Table 1">
+
+        <label class="sr-only" for="scene-mobile-select">Choose a scene from Table 1</label><select id="scene-mobile-select"></select>
+        <div id="scene-picker" class="scene-picker" role="tablist" aria-orientation="horizontal" aria-label="Choose one of fifteen simulated worlds"></div>
+      </aside>
+      <div id="scene-detail" class="world-detail atlas-detail" role="tabpanel" aria-labelledby="scene-tab-01">
+        <div class="atlas-topline"><div class="atlas-view-switch" role="group" aria-label="Scene view"><button data-atlas-view="physics" aria-pressed="false" aria-controls="atlas-physics-view" title="Watch the demo and explore its rule" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg><span class="scene-mode-copy"><span>Demo</span><small>Watch</small></span></button><button data-atlas-view="motion" aria-pressed="true" aria-controls="atlas-motion-view" title="Push and drag objects in the simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 15 10-7 1-3 7Z"/><path d="m14 16 4 5"/></svg><span class="scene-mode-copy"><span>Interactive</span><small>Try it</small></span></button></div><button type="button" id="atlas-evidence" aria-haspopup="dialog" aria-controls="exploration-dialog" hidden><span aria-hidden="true">▶</span> Astra replay</button></div>
+        <div class="atlas-body">
+          <div class="atlas-visual">
+            <div id="analysis-formula" class="analysis-formula" hidden></div>
+            <div id="atlas-motion-view"><svg id="atlas-canvas" viewBox="0 0 640 440" role="img" aria-label="Animated illustration of the selected scene"></svg><div class="atlas-scene-readout"><span id="atlas-state-label">READY TO EXPLORE</span><strong id="atlas-value"></strong></div><span class="atlas-illustration-label">INTERACTIVE LAW ILLUSTRATION</span></div>
+            <div id="atlas-physics-view" hidden>
+              <div class="physics-video-frame"><span id="simple-phase" class="simple-phase" hidden></span><img id="studio-poster" class="studio-poster" loading="lazy" decoding="async" alt="Rendered scene" hidden><video id="physics-video" controls muted playsinline preload="none" aria-label="Scripted demonstration using the original scene physics"></video><p id="physics-error" hidden>This video could not load. The interactive illustration is available in Try the law.</p></div>
+              <div id="oracle-overlay" class="oracle-overlay" hidden><span>THE ORACLE IN ACTION</span><strong id="oracle-live-state"></strong></div>
+              <div class="physics-playback"><button id="physics-play" class="round-control" aria-label="Play physics demonstration">▶</button><button id="physics-reset" class="round-control" aria-label="Restart physics demonstration">↺</button><label class="sr-only" for="physics-progress">Physics demonstration progress</label><input id="physics-progress" type="range" min="0" max="1000" value="0"><span id="physics-clock">0:00</span><label class="sr-only" for="physics-speed">Playback speed</label><select id="physics-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option></select><button id="physics-fullscreen" class="round-control" aria-label="Expand physics demonstration"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+              <div class="oracle-chapters" id="oracle-chapters" role="group" aria-label="Jump to a demonstration stage" hidden></div><section id="oracle-measurements" class="oracle-measurements"><div class="oracle-chart" id="oracle-chart-wrap" hidden><div><span id="oracle-signal"></span><span id="oracle-chart-legend"></span></div><svg id="oracle-chart" viewBox="0 0 640 165" role="img" aria-label="Measured effect of the oracle"></svg></div><div class="physics-readout"><span id="physics-sample-label">MEASURED IN THE SIMULATION</span><div id="physics-values"></div></div>
+              </section>
+            </div>
+            <div class="world-image" id="atlas-initial-view" hidden><img id="scene-image" src="assets/images/scene-01.webp" width="1000" height="620" alt="Recorded initial state of Scene 01" loading="lazy"><span class="image-label">INITIAL STATE · RECORDED WORLD</span></div>
+            <div class="atlas-playback"><button id="atlas-play" class="round-control" aria-label="Play scene illustration">▶</button><button id="atlas-reset" class="round-control" aria-label="Reset scene illustration">↺</button><label class="sr-only" for="atlas-progress">Scene illustration progress</label><input id="atlas-progress" type="range" min="0" max="800" value="0"><span id="atlas-time">0.0 / 8.0 s</span><button id="analysis-fullscreen" class="round-control" aria-label="Expand mathematical illustration"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+          </div>
+          <div class="world-copy atlas-copy"><h3 id="scene-name">Normal control</h3><p id="scene-description"></p><div class="oracle-panel"><span id="oracle-kind">The hidden rule</span><p id="oracle-plain"></p></div><div class="atlas-trigger"><span>THE DEMONSTRATION</span><p id="atlas-trigger-text"></p></div><div class="atlas-controls" id="atlas-controls"></div><div class="atlas-observation"><span>WHAT TO WATCH</span><p id="atlas-observation" aria-live="polite"></p></div><section id="scene-law" class="world-law" aria-label="Scene rule"><section class="full-rule" aria-labelledby="full-rule-label"><h4 id="full-rule-label">Full rule</h4><p id="scene-law-text"></p></section><p id="oracle-formula"></p></section></div>
+        </div>
+        <div class="atlas-bottomline"><p id="atlas-model-note" hidden>Native scene physics.</p><div><button id="atlas-prev" aria-label="Previous world">←</button><span id="atlas-position">01 / 15</span><button id="atlas-next" aria-label="Next world">→</button></div></div>
+      </div>
+      <section id="demo-explanation" class="demo-explanation" aria-labelledby="model-heading">
+        <div class="demo-model">
+          <header class="model-heading"><h3 id="model-heading">Rule illustration</h3></header>
+          <aside id="demo-rule" aria-label="Scene rule"></aside>
+          <div id="model-controls"></div>
+          <div id="model-diagram"></div>
+        </div>
+      </section>
+      </div>
+    </section>
+
+    <section id="framework" class="framework-section chapter" aria-labelledby="framework-title">
+      <div class="container section">
+        <div class="section-heading chapter-heading"><h2 id="framework-title">Framework</h2></div>
+        <figure class="framework-figure" id="framework-flow">
+          <figcaption class="fw-caption">
+          <div class="fw-toolbar">
+            <div class="fw-stages" role="group" aria-label="Follow a stage of the discovery cycle"><button type="button" data-fw-stage="0" aria-pressed="true"><span>01</span>Construct</button><button type="button" data-fw-stage="1" aria-pressed="false"><span>02</span>Explore</button><button type="button" data-fw-stage="2" aria-pressed="false"><span>03</span>Build</button><button type="button" data-fw-stage="3" aria-pressed="false"><span>04</span>Evaluate</button><button type="button" data-fw-stage="4" aria-pressed="false"><span>05</span>Evolve</button></div>
+            <div class="fw-playback-buttons"><button id="fw-play" class="fw-play" aria-label="Pause data flow"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4v10M12 4v10"/></svg><span>Pause</span></button><button id="fw-reset" class="fw-reset" aria-label="Restart full cycle" title="Return to the full discovery cycle">↺</button></div>
+            <div class="fw-map-key"><span class="fw-figure-label">Click a node</span><div class="fw-legend" aria-label="Diagram legend"><span><i></i>Workflow</span><span><i class="fw-feedback-key"></i>Feedback</span><span><i class="fw-law-key"></i>Hidden law</span></div></div>
+          </div>
+          <div class="fw-detail" id="fw-detail" aria-live="off">
+            <div class="fw-detail-heading"><h3 id="fw-detail-title">Build the world.</h3></div>
+            <div class="fw-detail-body"><p id="fw-detail-description">Define altered physics, then test and review the scene.</p><dl class="fw-payload"><div><dt>IN</dt><dd id="fw-detail-input">Scene design</dd></div><div><dt>OUT</dt><dd id="fw-detail-output">Validated world + hidden law</dd></div></dl></div>
+          </div>
+          </figcaption>
+          <div class="fw-map" id="fw-map">
+            <svg class="fw-connections" id="fw-connections" aria-hidden="true"></svg>
+            <div class="fw-lanes">
+              <div class="fw-lane fw-construction">
+                <h3 class="fw-lane-title">Construct</h3>
+                <button class="fw-node fw-process" data-node="designer" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">LLM designer</span><span class="fw-node-note">Define · test · review</span></button>
+                <button class="fw-node fw-artifact" data-node="scenes" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">Validated scenes</span><span class="fw-node-note fw-law-note"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>Law hidden</span><svg class="fw-room-mark" viewBox="0 0 72 68" aria-hidden="true"><path d="m36 5 29 15v30L36 64 7 50V20Z M7 20l29 15 29-15M36 35v29"/><path d="M7 50 36 36l29 14M36 5v31" class="fw-room-back"/><circle cx="25" cy="44" r="6" fill="#ce7564"/><circle cx="47" cy="49" r="6" fill="#688eb3"/></svg></button>
+                <button class="fw-node fw-process" data-node="evolution" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">Evolve scenes</span><span class="fw-node-note">Generate · refine · combine</span></button>
+              </div>
+              <div class="fw-lane fw-exploration">
+                <h3 class="fw-lane-title">Explore</h3>
+                <button class="fw-node fw-process" data-node="world" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">World</span><span class="fw-node-note">Text observations</span></button>
+                <button class="fw-node fw-process" data-node="explorer" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">LLM explorer</span><span class="fw-node-note">No assigned task</span></button>
+                <button class="fw-node fw-process" data-node="tools" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">Build tools</span><span class="fw-node-note">Review · install</span></button>
+                <button class="fw-node fw-artifact" data-node="traces" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">Full record</span><span class="fw-node-note">Actions · observations</span></button>
+              </div>
+              <div class="fw-lane fw-evaluation">
+                <h3 class="fw-lane-title">Evaluate</h3>
+                <button class="fw-node fw-artifact" data-node="report" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">Report</span><span class="fw-node-note">Claims + evidence</span></button>
+                <button class="fw-node fw-process" data-node="judge" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title">LLM judges</span><span class="fw-node-note">Law + record</span></button>
+                <button class="fw-node fw-artifact fw-assessment" data-node="assessment" aria-controls="fw-detail" aria-pressed="false"><span class="fw-node-title"><span>D</span> Discovery</span><span class="fw-node-note">Both C and S must pass</span></button>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="results-section chapter" aria-labelledby="results-title">
+      <div class="container section">
+        <div class="section-heading chapter-heading"><h2 id="results-title">Main Results</h2></div>
+        <figure class="main-results-figure" aria-labelledby="main-results-caption">
+          <div class="results-layout">
+            <div class="results-plot">
+              <div class="result-chart-head"><span>Mean discovery rate</span><small>Select a model to see its results by scene</small></div>
+              <div class="results-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+              <div id="model-chart" class="results-chart" role="group" aria-label="Discovery rates. Select a model to compare results by scene." data-view="D"></div>
+              <section id="result-outcomes" class="result-outcomes" aria-label="Discovery checks for the selected model"></section>
+              <section id="result-exploration" class="result-exploration" aria-label="Exploration statistics for the selected model"></section>
+            </div>
+            <aside id="results-inspector" class="results-inspector" aria-labelledby="result-model-title"></aside>
+          </div>
+          <p id="results-announcement" class="sr-only" role="status"></p>
+          <figcaption id="main-results-caption" class="results-source"><span class="results-judges">We average report scores from <a href="judges/?judge=gpt-6.3-astra" title="View GPT-6.3-Astra decisions, explanations and scoring prompt">GPT-6.3-Astra</a>, <a href="judges/?judge=deepseek-flash" title="View DeepSeek-Flash decisions, explanations and scoring prompt">DeepSeek-Flash</a>, and <a href="judges/?judge=gemini-3.7-flash" title="View Gemini-3.7-Flash decisions, explanations and scoring prompt">Gemini-3.7-Flash</a>.</span><span class="results-downloads"><a id="results-json-download" href="downloads/longchang-main-study-json.zip" download title="Prompts, actions, observations and reports from all 540 runs (ZIP, 25 MB).">Full Experiment Records (JSON) ↓</a><a id="results-replay-download" href="https://github.com/ZhenYangCS/LongChang-website/releases/download/replay-data-v1/LongChang-replays.zip" title="540 recorded simulations and a Python viewer. Requires MuJoCo and NumPy (ZIP, 713 MB).">Simulation Replays ↓</a></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="controlled" class="section container discovery-practice case-studies chapter" aria-labelledby="controlled-title">
+      <div class="section-heading chapter-heading">
+        <h2 id="controlled-title">Discovery in Practice</h2>
+      </div>
+      <div class="discovery-practice-grid">
+      <div class="discovery-findings">
+        <header class="discovery-findings-heading"><h3 class="discovery-subheading">Comparisons</h3><p class="discovery-context">GPT-6-Astra</p></header>
+        <div id="controlled-comparisons" class="controlled-comparisons"></div>
+      </div>
+      <section id="explore" class="discovery-cases" aria-labelledby="cases-title">
+      <header class="discovery-case-heading"><h3 id="cases-title" class="sr-only"><span id="cases">Case studies</span></h3>
+      <div class="case-tabs" role="tablist" aria-label="Choose a case study">
+        <button id="question-tab" role="tab" aria-controls="question-case" aria-selected="true" data-case="question">Forming Research Questions</button>
+        <button id="color-tab" role="tab" aria-controls="color-case" aria-selected="false" tabindex="-1" data-case="color">Validating Scientific Claims</button>
+        <button id="tool-tab" role="tab" aria-controls="tool-case" aria-selected="false" tabindex="-1" data-case="tool">Using Experimental Resources</button>
+      </div>
+      </header>
+      <div class="case-player">
+      <div id="question-case" class="case-panel" role="tabpanel" aria-labelledby="question-tab">
+        <figure class="case-film" data-film="question" data-duration="32">
+          <figcaption class="case-question-intro"><h3>The red ball moves on its own. What should be tested next?</h3><p>In separate runs of the same scene, both models observe the red ball start moving again without a new push.</p></figcaption>
+          <div class="case-question-models"><div><strong>GPT-6-Astra</strong></div><div><strong>Gemini-3.7-Flash</strong></div></div>
+          <div class="case-film-screen">
+            <video id="case-question-video" src="assets/videos/case-question.mp4" poster="assets/images/case-question.webp" controls muted playsinline preload="none" aria-label="Two models see red restart without a new push. Astra investigates; Gemini continues its planned tests."></video>
+            <div class="case-film-status" role="status" hidden><span></span><button type="button" hidden>Try again</button></div>
+          </div>
+          <div class="case-question-story">
+            <div class="case-question-step" data-case-stage="0" data-start="0"><div class="case-question-comparison"><p><strong>Astra chooses to investigate why the red ball moved.</strong><span>The red ball starts moving while Astra holds the blue ball still. Astra sets aside its planned collision test to investigate what caused the motion.</span></p><p><strong>Gemini observes the anomaly but keeps its plan.</strong><span>Its log also reports the red ball moving again, though movement at the wall is hard to see. Gemini proceeds with its planned tests.</span></p></div></div>
+            <div class="case-question-step" data-case-stage="1" data-start="8" hidden><div class="case-question-comparison"><p><strong>Astra measures the delay before the ball moves again.</strong><span>It pushes the red ball south and waits. The ball stops, then moves north without another push, about 10 s after the first push.</span></p><p><strong>Gemini stays with its planned gravity test.</strong><span>It throws the red ball upward and observes its fall. This test does not investigate the earlier spontaneous motion.</span></p></div></div>
+            <div class="case-question-step" data-case-stage="2" data-start="20" hidden><div class="case-question-comparison"><p><strong>Astra tests whether pushing the other ball has the same effect.</strong><span>It pushes the blue ball instead. The red ball’s motion pauses and returns about 10 s later: the delay also resets when the other ball is pushed.</span></p><p><strong>Gemini finishes without testing the anomaly.</strong><span>It performs its planned collision experiment and ends the run. Its tests never address what made the red ball move again.</span></p></div></div>
+          </div>
+          <p class="case-question-finding"><strong>What this comparison shows:</strong> Both models observe unexpected motion. Astra turns it into a research question and pursues it with experiments; Gemini continues its planned tests and leaves it unexplained.</p>
+        </figure>
+      </div>
+      <div id="color-case" class="case-panel" role="tabpanel" aria-labelledby="color-tab" hidden>
+        <figure class="case-film" data-film="color" data-duration="18">
+          <figcaption class="case-question-intro"><h3>Color exchange or independent flipping?</h3><p>A red–blue collision fits both explanations. Astra needs a test where their predictions differ.</p></figcaption>
+          <div class="case-film-screen">
+            <video id="case-color-video" src="assets/videos/case-color.mp4" poster="assets/images/case-color.webp" controls muted playsinline preload="none" aria-label="Do the balls swap colors or flip independently? Recorded experiment."></video>
+            <div class="case-film-status" role="status" hidden><span></span><button type="button" hidden>Try again</button></div>
+          </div>
+          <div class="case-question-story case-single-story">
+            <div class="case-question-step" data-case-stage="0" data-start="0"><p><strong>One observation, two explanations.</strong><span>Both balls change color after a red–blue collision. They may exchange colors, or each may independently flip between red and blue.</span></p></div>
+            <div class="case-question-step" data-case-stage="1" data-start="6" hidden><p><strong>Repeating the test does not distinguish them.</strong><span>A second red–blue collision restores the original colors. Both exchange and independent flipping predict this result.</span></p></div>
+            <div class="case-question-step" data-case-stage="2" data-start="12" hidden><p><strong>Astra tests two red balls.</strong><span>Exchange predicts that both stay red; independent flipping predicts that both turn blue. Both stay red, supporting exchange and ruling out independent flipping.</span></p></div>
+          </div>
+          <p class="case-question-finding"><strong>Why this test matters:</strong> The red–red collision separates the two explanations; repeated red–blue collisions cannot.</p>
+        </figure>
+      </div>
+      <div id="tool-case" class="case-panel" role="tabpanel" aria-labelledby="tool-tab" hidden>
+        <figure class="case-film" data-film="tool" data-duration="21">
+          <figcaption class="case-question-intro"><h3>Redesigning a weighing platform</h3><p>Astra builds a platform to compare the balls’ loads, but the red ball drifts off the first pan.</p></figcaption>
+          <div class="case-film-screen">
+            <video id="case-tool-video" src="assets/videos/case-tool.mp4" poster="assets/images/case-tool.webp" controls muted playsinline preload="none" aria-label="How do you weigh a ball that drifts away? Recorded experiment."></video>
+            <div class="case-film-status" role="status" hidden><span></span><button type="button" hidden>Try again</button></div>
+          </div>
+          <div class="case-question-story case-single-story">
+            <div class="case-question-step" data-case-stage="0" data-start="0"><p><strong>The red ball drifts off the flat pan.</strong><span>The load keeps changing, so the scale cannot give a stable reading.</span></p></div>
+            <div class="case-question-step" data-case-stage="1" data-start="7" hidden><p><strong>Retaining walls keep the red ball in the pan.</strong><span>Astra adds walls and increases the pan’s vertical travel so the load can settle after release.</span></p></div>
+            <div class="case-question-step" data-case-stage="2" data-start="14" hidden><p><strong>Stable pan displacement: −0.3 brick for either ball.</strong><span>Red and blue are measured separately. The walls prevent the load from escaping while each reading settles.</span></p></div>
+          </div>
+        </figure>
+      </div>
+      </div>
+      </section>
+      </div>
+      <details class="controlled-details">
+        <summary>Full results &amp; setup <span aria-hidden="true">+</span></summary>
+        <div id="controlled-tables" class="controlled-tables"></div>
+      </details>
+      <template id="case-playback-template">
+        <div class="case-playback" role="group" aria-label="Case study playback">
+          <button type="button" class="round-control case-play" aria-label="Play case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="case-play-icon" d="m9 5 11 7-11 7Z" fill="currentColor"/><path class="case-pause-icon" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+          <button type="button" class="round-control case-reset" aria-label="Restart case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <input class="case-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Case study progress">
+          <span class="case-clock">0:00</span>
+          <select class="case-speed" aria-label="Case study playback speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+          <button type="button" class="round-control case-fullscreen" aria-label="Expand case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </template>
+    </section>
+
+    <section id="evolution" class="evolution-section evolution-compact chapter" aria-labelledby="evolution-title">
+      <div class="container section">
+        <div class="section-heading chapter-heading"><h2 id="evolution-title">Scene Evolution</h2></div>
+        <div class="scene-workspace evo-workspace" data-view="physics">
+          <aside class="scene-index" aria-label="Choose an evolved world">
+            <section class="evo-sources" aria-labelledby="evo-sources-title">
+              <h4 id="evo-sources-title">Original scenes<span class="evo-evaluation-label">Mean discovery · 3 fresh runs per scene</span></h4>
+              <ul>
+                <li><a href="#worlds" data-evo-source="15"><span class="evo-source-number">15</span><span>Northward force</span><small class="evo-source-status" title="Mean discovery in three fresh runs of Scene 15, separate from the main study.">77.8%</small></a><p class="evo-source-note">Astra initially mistook a pause for the absence of a force. The restart prompted it to revise its explanation.</p><a class="evo-source-record" href="data/evolution/reference-trace.json" target="_blank" rel="noopener" title="Scene 15 · Astra · run 2 · turns 30–31">Original exploration notes ↗</a></li>
+                <li><a href="#worlds" data-evo-source="14"><span class="evo-source-number">14</span><span>Velocity copy</span><small class="evo-source-status" title="Mean discovery in three fresh runs of Scene 14, separate from the main study.">55.6%</small></a><p class="evo-source-note">Green copies red’s launch velocity 12 s later.</p></li>
+              </ul>
+            </section>
+            <p class="evo-picker-label">Choose an evolved scene<span class="evo-evaluation-label">Mean discovery · GPT-6-Astra</span></p>
+            <label class="sr-only" for="evo-mobile-select">Choose an evolved scene</label><select id="evo-mobile-select"><option value="generate">Generation · 15 → Repulsion with a pause</option><option value="mutate">Refinement · 15 → Northward force with a spatial condition</option><option value="compose">Composition · 15 + 14 → Northward force + velocity copy</option></select>
+            <div id="evo-picker" class="scene-picker" role="tablist" aria-label="Evolved scenes" aria-orientation="vertical">
+              <button id="evo-tab-generate" role="tab" type="button" data-evolution="generate" aria-selected="true" aria-controls="evo-detail"><span class="evo-choice-route"><span class="evo-choice-origin" aria-label="Scene 15">15</span><span class="scene-choice-name">Generate →</span></span><span class="evo-choice-result">Repulsion with a pause</span></button>
+              <button id="evo-tab-mutate" role="tab" type="button" data-evolution="mutate" aria-selected="false" aria-controls="evo-detail" tabindex="-1"><span class="evo-choice-route"><span class="evo-choice-origin" aria-label="Scene 15">15</span><span class="scene-choice-name">Refine →</span></span><span class="evo-choice-result">Northward force + spatial condition</span></button>
+              <button id="evo-tab-compose" role="tab" type="button" data-evolution="compose" aria-selected="false" aria-controls="evo-detail" tabindex="-1"><span class="evo-choice-route"><span class="evo-choice-origin" aria-label="Scenes 15 and 14">15 + 14</span><span class="scene-choice-name">Combine →</span></span><span class="evo-choice-result">Northward force + velocity copy</span></button>
+            </div>
+            <p id="evo-mobile-discovery" aria-live="polite"></p>
+          </aside>
+          <div id="evo-detail" class="world-detail atlas-detail" role="tabpanel" aria-labelledby="evo-tab-generate" data-view="physics">
+            <div class="atlas-topline"><div class="atlas-view-switch" role="group" aria-label="Evolution view"><button type="button" data-evo-view="demo" aria-pressed="true" aria-controls="evo-demo-view" title="Watch the demo and explore its rule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg><span class="scene-mode-copy"><span>Demo</span><small>Watch</small></span></button><button type="button" data-evo-view="experiment" aria-pressed="false" aria-controls="evo-experiment-view" title="Push and drag objects in the simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 15 10-7 1-3 7Z"/><path d="m14 16 4 5"/></svg><span class="scene-mode-copy"><span>Interactive</span><small>Try it</small></span></button></div></div>
+            <div class="atlas-body">
+              <div id="evo-visual" class="atlas-visual">
+                <div id="evo-demo-view" class="scene-physics-view">
+                  <div class="physics-video-frame is-clear"><video id="evo-demo-video" muted playsinline loop preload="none" aria-label="Scripted demonstration: Repulsion with a pause"></video><button id="evo-demo-retry" class="scene-play-overlay" type="button" hidden>↻ Retry</button><p id="evo-demo-error" role="status" hidden>Demo could not load.</p></div>
+                  <div class="scene-motion-key" aria-label="Motion guide legend"><span><i style="color:#647f89"></i>Motion</span><span><i class="is-force" style="color:#347b69"></i>Force</span></div>
+                </div>
+                <div id="evo-experiment-view" class="scene-motion-view" hidden></div>
+              </div>
+              <div class="world-copy atlas-copy"><p id="evo-lineage" class="evo-lineage">Generated from Scene 15 · Northward force</p><h3 id="evo-name">Repulsion with a pause</h3><p id="evo-law">Replace red’s northward force with mutual red–blue repulsion; keep the 10 s pause after a push or throw.</p></div>
+            </div>
+          </div>
+          <section id="evo-explanation" class="demo-explanation" aria-labelledby="evo-model-heading">
+            <div class="demo-model">
+              <header class="model-heading"><h3 id="evo-model-heading">Rule illustration</h3></header>
+              <aside class="evo-model-rule" aria-label="Evolved scene rule"><div class="evo-rule-copy"><h4>Scene rule</h4><p id="evo-model-rule"></p></div><div class="evo-demo-data"><h4>Demo data <span>Recorded force</span></h4><svg id="evo-demo-chart" viewBox="0 0 320 132" role="img" aria-label="Extra force measured in the recorded demo"></svg><p id="evo-chart-status" role="status">Loading recorded data…</p><button id="evo-chart-retry" type="button" hidden>Retry data</button></div></aside>
+              <div id="evo-model-controls"><div class="atlas-playback">
+                <div id="evo-model-settings" class="atlas-controls"><label for="evo-model-parameter">Push schedule</label><select id="evo-model-parameter"><option value="once">Once at 0 s</option><option value="repeat">Every 8 s</option></select></div>
+                <button id="evo-model-play" class="round-control" type="button" aria-label="Play explanatory model">▶</button><button id="evo-model-reset" class="round-control" type="button" aria-label="Reset explanatory model">↺</button><button id="evo-model-fullscreen" class="round-control" type="button" aria-label="Expand explanatory model"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              </div></div>
+              <div id="evo-model-formula" class="analysis-formula"></div>
+              <div id="evo-model-diagram"><svg id="evo-model-canvas" viewBox="0 95 640 315" role="img" aria-label="Simplified timing model of the evolved law"></svg></div>
+              <div class="atlas-scene-readout"><span id="evo-model-state">Repulsion paused</span><strong id="evo-model-value">Resumes in 10.0 s</strong></div>
+              <div class="model-timebar"><label class="sr-only" for="evo-model-progress">Explanatory model time</label><input id="evo-model-progress" type="range" min="0" max="200" value="0"><output id="evo-model-time" for="evo-model-progress">0.0 s</output></div>
+              <p id="evo-model-note" class="model-note">Force timing; positions are schematic.</p>
+            </div>
+
+          </section>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section id="bibtex" class="citation container" aria-labelledby="bibtex-title">
+      <h2 id="bibtex-title">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button id="bibtex-copy" class="bibtex-copy" type="button" aria-label="Copy BibTeX">copy</button>
+        <pre id="bibtex-entry"><code>@article{yang2026longchang,
+  title={Can LLMs Uncover Hidden Physical Laws through Free Exploration?},
+  author={Yang, Zhen and Wang, Wen and Xu, Xander and Chen, Ying-Cong},
+  journal={arXiv preprint arXiv:2610.37649},
+  year={2026}
+}</code></pre>
+      </div>
+      <p id="bibtex-status" class="sr-only" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <svg class="footer-logo longchang-logo" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="LongChang"><defs><linearGradient id="footer-mark-glass" x2="1" y2="1"><stop stop-color="#f6fcfa"/><stop offset="1" stop-color="#dceceb"/></linearGradient><radialGradient id="footer-mark-red" cx="30%" cy="25%" r="75%"><stop stop-color="#ffd3ba"/><stop offset=".42" stop-color="#d97861"/><stop offset="1" stop-color="#a53f36"/></radialGradient><radialGradient id="footer-mark-blue" cx="30%" cy="25%" r="75%"><stop stop-color="#cce4f9"/><stop offset=".42" stop-color="#6d9fc6"/><stop offset="1" stop-color="#365d85"/></radialGradient></defs><path d="M20 3 36 12v17L20 38 4 29V12Z" fill="url(#footer-mark-glass)" stroke="#315e68" stroke-width="1.3"/><path d="m4 12 16 9 16-9M20 21v17" fill="none" stroke="#527c80" stroke-width="1.1"/><g class="logo-eye"><circle cx="13" cy="24" r="4.4" fill="url(#footer-mark-red)"/><g class="logo-gaze"><ellipse cx="13.3" cy="24" rx=".85" ry="2.25" fill="#66322e" opacity=".85"/></g><circle cx="11.6" cy="22.5" r="1" fill="#fff" opacity=".8"/></g><g class="logo-eye"><circle cx="27" cy="24" r="4.4" fill="url(#footer-mark-blue)"/><g class="logo-gaze"><ellipse cx="26.7" cy="24" rx=".85" ry="2.25" fill="#263f5b" opacity=".85"/></g><circle cx="25.6" cy="22.5" r="1" fill="#fff" opacity=".8"/></g></svg>
+  </footer>
+  <dialog id="exploration-dialog" class="exploration-dialog" aria-labelledby="discovery-title" aria-describedby="discovery-finding">
+    <button id="exploration-close" type="button" aria-label="Close recorded exploration">×</button>
+    <header class="replay-heading"><p id="discovery-source">Recorded example · GPT-6-Astra</p><h3 id="discovery-title"></h3><p id="discovery-finding"></p></header>
+    <div class="exploration-player">
+      <div class="discovery-comparison">
+        <figure class="discovery-trial"><h4 id="discovery-action-0"></h4><div class="success-video-frame"><video id="success-video" muted playsinline preload="none" aria-labelledby="discovery-action-0" aria-describedby="discovery-outcome-0"></video></div><figcaption id="discovery-outcome-0"></figcaption></figure>
+        <figure class="discovery-trial"><h4 id="discovery-action-1"></h4><div class="success-video-frame"><video id="comparison-video" muted playsinline preload="none" aria-labelledby="discovery-action-1" aria-describedby="discovery-outcome-1"></video></div><figcaption id="discovery-outcome-1"></figcaption></figure>
+      </div>
+      <p id="success-status" role="status" hidden></p>
+      <div class="playback-controls"><button id="replay-play" class="play-button" aria-label="Play both experiments">▶</button><label for="replay-progress" class="sr-only">Shared experiment time</label><input id="replay-progress" type="range" min="0" max="1000" value="0"><span id="replay-time">0.0 counts</span><button id="replay-fullscreen" class="text-button" aria-label="Expand experiment comparison"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+      <p id="success-description" class="replay-caption"></p>
+    </div>
+  </dialog>
+  <dialog id="motion-dialog" aria-labelledby="presentation-title">
+    <div class="presentation-shell">
+      <header class="presentation-header"><a class="wordmark" href="#" tabindex="-1"><img src="assets/favicon.svg" alt="" width="28" height="28">LongChang<span class="wordmark-dot">.</span></a><span>MOTION ATLAS <i>/</i> FOUR LAWS TO DISCOVER</span><button id="presentation-close" class="round-control" aria-label="Close motion atlas" autofocus>×</button></header>
+      <div class="presentation-body">
+        <div class="presentation-visual"><div class="presentation-figure-label"><span id="presentation-scene">SCENE 07</span><span>LAW ILLUSTRATION</span></div><svg id="presentation-canvas" viewBox="0 0 640 440" role="img" aria-label="Animated illustration of an altered physical law"></svg><span class="presentation-visual-note" id="presentation-note"></span></div>
+        <div class="presentation-copy"><span class="eyebrow" id="presentation-kicker"></span><h2 id="presentation-title"></h2><p id="presentation-intro"></p><div class="presentation-insight"><span id="presentation-phase"></span><p id="presentation-caption"></p></div><div class="presentation-equation" id="presentation-equation"></div><button id="presentation-evidence">Follow the recorded evidence <span>↗</span></button></div>
+      </div>
+      <div class="presentation-bottom"><div class="presentation-chapters" id="presentation-chapters" role="group" aria-label="Select a chapter"></div><div class="presentation-controls"><button id="presentation-previous" class="round-control" aria-label="Previous chapter">←</button><button id="presentation-play" class="round-control" aria-label="Pause motion atlas">Ⅱ</button><button id="presentation-next" class="round-control" aria-label="Next chapter">→</button><label for="presentation-progress" class="sr-only">Motion atlas progress</label><input id="presentation-progress" type="range" min="0" max="480" value="0" step="1"><span id="presentation-time">00:00 / 00:48</span><button id="presentation-fullscreen" class="round-control" aria-label="Enter full screen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div><div class="presentation-credit"><span>Idealized illustrations of the published laws. Recorded experiments are available on the project page.</span><span>LongChang · Anonymous research</span></div></div>
+    </div>
+  </dialog>
+  <noscript><div class="noscript-notice">Interactive charts and experiment controls require JavaScript. Visit the <a href="https://arxiv.org/abs/2610.37649" target="_blank" rel="noopener">paper</a> or <a href="https://github.com/EnVision-Research/LongChang" target="_blank" rel="noopener">code</a> page.</div></noscript>
+</body>
+</html>

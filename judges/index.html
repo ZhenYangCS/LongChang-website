@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f9f8">
+  <title>Report judgments · LongChang</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="judges.css">
+  <script defer src="judges.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="../#results">← LongChang results</a>
+      <nav aria-label="Downloads">
+        <a id="download" download>Judge JSON ↓</a>
+        <a href="judge-kit.zip" download>All judgments &amp; code ↓</a>
+      </nav>
+    </header>
+    <h1>Report judgments</h1>
+    <p class="lead">Compare how three judges evaluated the same reports. Select a judge to read its original explanation in Chinese.</p>
+    <div class="judges" aria-label="Select judge" role="group">
+      <button data-judge="gpt-6.3-astra">GPT-6.3-Astra</button>
+      <button data-judge="deepseek-flash">DeepSeek-Flash</button>
+      <button data-judge="gemini-3.7-flash">Gemini-3.7-Flash</button>
+    </div>
+    <details class="protocol">
+      <summary>Scoring rules and judge prompt</summary>
+      <p>All three judges independently scored 690 reports each. The main study contains 540 reports, including 36 normal controls. The three controlled comparisons add 135 reports, and the evolution experiment adds 15 fresh reports. The free exploration baseline appears only once.</p>
+      <p>A discovery requires the same judge to accept both law correctness and evidence support. Normal controls have a separate rejection decision and are excluded from discovery rates. The project page averages the original decisions across judges. The execution check in the appendix is a separate sensitivity analysis.</p>
+      <p>Format retries use the same evidence. Each report contributes one final decision per judge. The downloads preserve the final decisions, explanations, recorded action errors and attempt counts.</p>
+      <details><summary>Original judge prompt</summary><pre id="judge-prompt"></pre></details>
+      <details><summary>Format repair prompt</summary><pre id="repair-prompt"></pre></details>
+    </details>
+    <div id="notice" role="status">Loading judgments…</div>
+    <div id="workspace" hidden>
+      <form class="filters">
+        <label>Experiment<select id="condition"></select></label>
+        <label>Explorer<select id="model"></select></label>
+        <label>Scene<select id="scene"></select></label>
+        <label>Decision<select id="decision">
+          <option value="">All decisions</option><option value="yes">Discovery</option>
+          <option value="no">No discovery</option><option value="pass">Control accepted</option>
+          <option value="reject">Control rejected</option>
+        </select></label>
+        <button type="reset" id="reset">Reset</button>
+      </form>
+      <div class="panel">
+        <aside aria-label="Matching reports">
+          <div class="list-header"><strong id="count"></strong><span id="stat"></span></div>
+          <div id="list"></div>
+        </aside>
+        <article aria-label="Selected report" id="detail">
+          <div class="record-head">
+            <div><span id="context"></span><h2 id="subject"></h2></div>
+            <div class="pager">
+              <button id="prev" aria-label="Previous report">←</button>
+              <span id="position"></span>
+              <button id="next" aria-label="Next report">→</button>
+            </div>
+          </div>
+          <div id="scores"></div>
+          <div id="annotations"></div>
+          <h3>Judge explanation <small id="source"></small></h3>
+          <p lang="zh-Hans" id="reason"></p>
+          <div id="extra"></div>
+          <details id="trace">
+            <summary>Explorer report and recorded turns</summary>
+            <div id="record"></div>
+          </details>
+          <div class="meta"><a id="record-link">Link to this report</a><code id="episode"></code></div>
+        </article>
+      </div>
+    </div>
+    <footer><a href="README.md">Data guide</a><a href="../downloads/longchang-main-study-json.zip" download>Main study records ↓</a><a href="../downloads/prompts.zip" download>Experiment prompts ↓</a></footer>
+  </main>
+  <noscript>Enable JavaScript to browse the reports or download the judgments and code using the link above.</noscript>
+</body>
+</html>

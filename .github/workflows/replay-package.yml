@@ -1,0 +1,48 @@
+name: Package replay download
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha256:
+        description: SHA-256 of the existing LongChang-replays.zip release asset
+        required: true
+        type: string
+      expected_sha256:
+        description: SHA-256 of the locally verified complete package
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: replay-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            downloads/replays
+          sparse-checkout-cone-mode: false
+      - name: Download existing BIN archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download replay-data-v1 --repo "$GITHUB_REPOSITORY" --pattern LongChang-replays.zip --dir "$RUNNER_TEMP/replay-source"
+      - name: Combine and verify
+        env:
+          SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+        run: |
+          python3 scripts/combine_replay_package.py \
+            "$RUNNER_TEMP/replay-source/LongChang-replays.zip" \
+            "$RUNNER_TEMP/LongChang-replays-complete.zip" \
+            --source-sha256 "$SOURCE_SHA256" --expected-sha256 "$EXPECTED_SHA256"
+      - name: Upload verified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload replay-data-v1 "$RUNNER_TEMP/LongChang-replays-complete.zip" --repo "$GITHUB_REPOSITORY"

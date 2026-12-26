@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "runs/rejudge-gpt-6.3-astra/paper/panel_scores.csv": "a8e12e5182595b5cb35c2a0b3db8ec8228e5c3a026b3252012f139e704746635",
+    "ACL/non_submission/materials/results/sources/episodes.csv": "c2e16da7a7646d477ade73547259a8132d2f7a477799ed59c779d2feb633d834",
+    "runs/inquiry_20261223/comparison/summary.csv": "5262d835b6e0a4371d93ad2a49fea197a67043cf97469b3ec17434cb197374d0",
+    "runs/rejudge-gpt-6.3-astra/paper/table3.csv": "48f54324c2bb0e25da90f5ba9e6bbf628327ca3a8838c5ab12957f3f74a5ce14",
+    "runs/rejudge-gpt-6.3-astra/paper/table4.csv": "6c49ca49210d45910570558e24cb9b3eb45db41f6664302d0d7a9bd87bd20908",
+    "runs/rejudge-gpt-6.3-astra/paper/table6.csv": "dbc610a63a17745b9f657fb8cc264101f8b30d4db261bb082bec0ce67eb8dff2"
+  },
+  "tables": {
+    "tab:main-results": {
+      "path": "ICML/secs/04_method.tex",
+      "sha256": "cb1d5a5017d5eb531130a1673c5cb328d2c0026623dee55e314ac7b1ea3de188",
+      "inline": true
+    },
+    "tab:controlled-comparisons": {
+      "path": "ICML/secs/05_results.tex",
+      "sha256": "0ba767d7b90f11af643206112b74b96a718d438a7f7923a94a1099ac6cad216a",
+      "inline": true
+    },
+    "tab:evolution-evaluation": {
+      "path": "ICML/secs/05_results.tex",
+      "sha256": "26463051c61deaa847982f9d66aa3b0c74857bdcf5650cea4722a08a7277e139",
+      "inline": true
+    }
+  },
+  "scene_names": {
+    "path": "ICML/tables/scene_overview.tex",
+    "table": "tab:scene-overview",
+    "names": {
+      "01": "Normal control",
+      "02": "Red attraction",
+      "03": "Mass-dependent fall",
+      "04": "Oscillating gravity",
+      "05": "High-speed braking",
+      "06": "Automatic side force",
+      "07": "Tile rebounds",
+      "08": "Speed has a limit",
+      "09": "Slows in, speeds out",
+      "10": "Acceleration zone",
+      "11": "Collision boost",
+      "12": "Contact color swap",
+      "13": "Third-contact jump",
+      "14": "Velocity copy",
+      "15": "Northward force"
+    }
+  },
+  "scene_laws": {
+    "path": "ICML/secs/08_appendix.tex",
+    "table": "tab:base-scenes"
+  },
+  "episodes": 540,
+  "judges": 3,
+  "policy": "Each judge checks C and S independently. D requires both from that judge. We average each score across judges before computing the mean and sample SD over three repeats of the 14 altered scenes. R is the mean number of control reports rejected per judge."
+}

@@ -1,0 +1,567 @@
+
+.atlas-section .scene-picker { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 18px; margin-bottom:25px; }
+.atlas-section .scene-picker button { display:flex; align-items:baseline; gap:10px; border:0; border-bottom:1px solid #dfe6df; border-radius:0; padding:14px 3px; min-height:59px; background:transparent; box-shadow:none; }
+.atlas-section .scene-picker button:hover { background:transparent; border-color:#8bab99; }
+.atlas-section .scene-picker button[aria-selected=true] { background:transparent; border-color:#477c67; box-shadow:0 1px #477c67; }
+.atlas-section .scene-picker .scene-choice-number { font-size:10px; color:#9bae9f; }
+.scene-choice-name { font-weight:400; font-size:13px; line-height:1.6; color:#566e61; }
+[aria-selected=true]>.scene-choice-name { color:#2e6550; font-weight:500; }
+.atlas-topline .category-tag { display:none!important; }
+.atlas-detail #scene-description { display:none; }
+.atlas-detail .oracle-panel { padding:0; border:0; background:none; border-radius:0; margin:22px 0; }
+#oracle-kind { display:block; font-size:9px; color:#8d9c90; letter-spacing:.1em; text-transform:uppercase; }
+#oracle-plain { margin-top:12px; color:#345d4d; font-size:21px; line-height:1.7; }
+.atlas-detail[data-view=physics] .atlas-copy { justify-content:center; padding:36px 38px; }
+.atlas-detail[data-view=physics] .world-law { margin-top:28px; }
+.atlas-detail[data-view=physics] .atlas-trigger,.atlas-detail[data-view=physics] .atlas-observation { display:none; }
+.oracle-overlay { display:none!important; }
+.oracle-measurements { border-bottom:1px solid #dce6d5; background:#f7faf5; }
+.oracle-measurements>summary { padding:14px 21px; color:#84998c; font-size:10px; display:flex; justify-content:space-between; }
+.oracle-measurements[open]>summary { border-bottom:1px solid #dce6d5; }
+.oracle-measurements[open]>summary>span { transform:rotate(45deg); }
+.oracle-measurements #oracle-chart-wrap { border:0; }
+.oracle-measurements .physics-readout { border-top:1px solid #e5ece2; }
+.physics-downloads { padding-top:14px; }
+.physics-video-frame.is-simple { aspect-ratio:900/650; overflow:hidden; }
+.physics-video-frame video { pointer-events:none; }
+.physics-video-frame:fullscreen video { pointer-events:auto; }
+.physics-video-frame.is-simple video { width:111.1111%; height:138.4615%; left:-5.5556%; top:-26.1538%; }
+.physics-video-frame.is-simple:fullscreen video { position:static; width:100%; height:100%; left:auto; top:auto; object-fit:contain; }
+.simple-phase { position:absolute; top:14px; right:18px; z-index:2; padding:6px 10px; background:#f8fbf6eb; border:1px solid #d4e1db; border-radius:5px; color:#5c7b70; font-size:11px; }
+.physics-video-frame:fullscreen .simple-phase { display:none; }
+.studio-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:1; background:#f5f8f7; }
+.atlas-detail[data-view=physics] #atlas-evidence { display:none; }
+.room-stage { position:relative; width:100%; aspect-ratio:1250/1222; isolation:isolate; }
+.room-stage>img { width:100%; height:100%; object-fit:fill; user-select:none; pointer-events:none; -webkit-user-drag:none; }
+.room-stage>video { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; pointer-events:none; }
+.room-targets { position:absolute; inset:0; z-index:3; pointer-events:none; }
+.room-hit { pointer-events:auto; position:absolute; width:48px; height:48px; padding:0; border:1px solid transparent; border-radius:50%; transform:translate(-50%,-50%); background:transparent; cursor:grab; touch-action:none; transition:box-shadow .18s,border-color .18s; }
+.room-stage:hover .room-hit { border-color:#6b9faa45; }
+.room-hit:hover,.room-hit:focus-visible { border-color:#6b9faa80; box-shadow:0 0 0 7px #87b7bd12,0 0 24px #639faa20; outline-offset:3px; }
+.room-stage.is-dragging .room-hit { cursor:grabbing; }
+.room-stage.is-loading .room-hit:hover { cursor:progress; }
+.paper-hero-art .room-caption { display:flex; align-items:center; gap:24px; border:0; background:none; left:10px; bottom:0; padding:0 12px; }
+.room-caption>span { font-size:10px!important; color:#789591!important; }
+.room-caption button { font-size:19px; color:#759994; padding:5px 8px; }
+@media(hover:none) {
+  .room-hit { border-color:#6b9faa45; }
+}
+@media(max-width:560px) {
+  .room-hit { width:42px; height:42px; }
+  .paper-hero-art .room-caption { bottom:0; left:0; padding-left:7px; }
+}
+@media(max-width:1000px) {
+  .atlas-section .scene-picker { gap:0 12px; }
+  .scene-choice-name { font-size:11px; }
+  .atlas-section .scene-picker button { gap:7px; }
+}
+@media(max-width:800px) {
+  .atlas-section .scene-picker { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .atlas-body { display:flex; flex-direction:column; }
+  .atlas-copy { order:-1; }
+  .atlas-detail[data-view=physics] .atlas-copy { padding:26px; }
+  #oracle-plain { font-size:19px; }
+  .atlas-detail .oracle-panel { margin:15px 0 3px; }
+  .atlas-detail[data-view=physics] .world-law { margin-top:18px; }
+}
+.scene-proof { position:relative; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:14px; height:38px; min-height:38px; padding:7px 14px; background:#eef5f0; border-top:1px solid #dbe7de; color:#486957; }
+.proof-state { font:600 11px/1.25 var(--sans); min-width:0; }
+.proof-measurements { display:flex; align-items:center; gap:13px; font:11px/1.25 var(--sans); font-variant-numeric:tabular-nums; }
+.proof-measure { color:#7c9182; font-size:10px; }
+.proof-pair { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.proof-pair output { font-weight:600; }
+.proof-marker { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.proof-marker.dashed { width:15px; height:0; border-top:2px dashed currentColor; border-radius:0; background:none; }
+.proof-marker.none { display:none; }
+.proof-timer { position:absolute; left:0; bottom:0; height:2px; width:var(--timer-progress,0%); background:#78a78a; }
+@media(max-width:560px) {
+  .scene-proof { height:42px; min-height:42px; padding:5px 8px; gap:8px; }
+  .proof-state,.proof-measurements { font-size:10px; }
+  .proof-measurements { gap:7px; }
+  .proof-measure { display:none; }
+  .proof-pair { gap:3px; }
+}
+@media(max-width:560px) {
+  .atlas-section .scene-picker { gap:0 10px; }
+  .atlas-section .scene-picker button { display:block; padding:10px 1px; min-height:62px; }
+  .atlas-section .scene-picker .scene-choice-number { display:block; font-size:8px; margin-bottom:2px; }
+  .scene-choice-name { display:block; font-size:10px; }
+  .atlas-detail[data-view=physics] .atlas-copy { padding:23px; }
+  #oracle-plain { font-size:17px; line-height:1.7; }
+  .simple-phase { font-size:9px; right:12px; top:10px; }
+}
+
+@media(min-width:1100px) {
+  .hero.container { max-width:1440px; width:calc(100% - 80px); grid-template-columns:minmax(440px,.85fr) minmax(0,1.2fr); gap:28px; padding-block:55px 45px; }
+  .hero h1 { font-size:clamp(48px,4.3vw,68px); }
+  .paper-hero-art { margin:-16px 0 0; }
+}
+.atlas-body { display:flex; flex-direction:column; }
+.atlas-detail .atlas-copy { order:-1; width:100%; text-align:center; align-items:center; padding:30px 32px 24px; background:#fbfcfa; }
+.atlas-detail[data-view=physics] .atlas-copy { padding:30px 32px 24px; justify-content:flex-start; }
+.atlas-copy h3 { font-size:29px; }
+.atlas-detail .oracle-panel { margin:9px 0 0; max-width:850px; }
+#oracle-kind { display:none; }
+#oracle-plain { margin:0; font-size:20px; line-height:1.6; color:#44695a; }
+.atlas-visual { border:0; width:100%; }
+:is(#atlas-physics-view,.scene-physics-view) { background:#f5f8f7; }
+.atlas-detail .physics-video-frame { width:100%; max-width:1040px; margin:0 auto; background:#f5f8f7; }
+.physics-video-frame.is-clear { aspect-ratio:3/2; overflow:hidden; }
+.physics-video-frame.is-clear video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; aspect-ratio:auto; }
+.physics-video-frame.is-clear:fullscreen { aspect-ratio:auto; }
+.physics-video-frame.is-simple video { position:absolute; }
+#oracle-chapters,.atlas-bottomline { display:none!important; }
+.atlas-topline { gap:18px; }
+.atlas-navigation { display:flex; gap:16px; margin-left:auto; }
+.atlas-navigation button { font-size:20px; color:#5e7e6e; padding:4px 8px; }
+#atlas-position { display:none; }
+.physics-playback { border:0; background:#f5f8f7; padding:16px 27px 22px; }
+#physics-speed { border:1px solid #ccd9d1; background:#fbfdfa; border-radius:5px; padding:6px 4px; color:#456753; font:12px var(--sans); cursor:pointer; }
+#replay-speed { border:1px solid #ccd9d1; background:#fbfdfa; border-radius:5px; padding:5px 3px; color:#456753; font:11px var(--sans); }
+.atlas-detail .physics-video-frame:fullscreen { max-width:none; }
+.scene-play-overlay { position:absolute; z-index:3; left:28px; bottom:22px; padding:11px 20px; border:1px solid #b9cec0; border-radius:24px; background:#fafff7ed; color:#305e49; box-shadow:0 3px 12px #3158440b; font-size:12px; }
+.scene-play-overlay:hover { background:#e7f0e5; }
+.scene-foot { display:grid; grid-template-columns:1fr auto; align-items:start; gap:30px; padding:17px 27px; border-top:1px solid #dce5db; background:#fbfcfa; }
+.scene-foot .world-law { margin:0!important; border:0; padding:0; min-width:0; }
+.scene-foot .world-law summary { color:#567b64; font-size:11px; }
+.scene-foot .world-law>p { max-width:880px; }
+.scene-foot .physics-downloads { margin:0; padding:0; font-size:11px; gap:22px; }
+.oracle-measurements { margin-top:18px; border:1px solid #e0e8de; border-radius:6px; }
+#physics-error { z-index:2; inset:auto 25px 70px; background:#f5f8f7e8; padding:10px; font-size:12px; }
+.room-stage { cursor:grab; touch-action:none; }
+.room-stage[aria-busy=true],.scene-live-stage[aria-busy=true] { cursor:progress; }
+.room-stage[aria-busy=true]::after,.scene-live-stage[aria-busy=true]::after { content:attr(data-load-label); position:absolute; z-index:4; left:50%; top:16px; transform:translateX(-50%); max-width:90%; padding:7px 12px; border:1px solid #d2dfd5; border-radius:7px; background:#fbfdf9f2; color:#365c4a; font:13px/1.5 var(--sans); text-align:center; pointer-events:none; }
+.room-grab-marker { position:absolute; left:0; top:0; width:28px; height:28px; z-index:3; border:1.5px solid #237453; border-radius:50%; box-shadow:0 0 0 3px #f8fcf7a6; pointer-events:none; }
+.room-grab-marker.is-held { border-color:#176c4d; background:#4f9b7114; }
+.paper-hero-art { flex-direction:column; justify-content:center; }
+.room-stage { flex-shrink:0; }
+.room-canvas { display:block; position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
+.room-canvas[data-pointer-focus]:focus { outline:none; }
+.paper-hero-art .room-caption { position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; margin-top:8px; padding:0; }
+.room-tools { display:flex; gap:3px; padding:3px; border:1px solid #d4dfda; border-radius:8px; background:#fbfcf9; }
+.room-caption .room-tools button { font:11px var(--sans); padding:7px 12px; border-radius:5px; color:#5a796d; }
+.room-tools button[aria-pressed=true] { background:#e5eee7; color:#315c48; }
+.room-caption>span { min-width:170px; }
+@media(max-width:800px) {
+  .atlas-detail .atlas-copy,.atlas-detail[data-view=physics] .atlas-copy { padding:25px 22px 20px; }
+  .atlas-copy h3 { font-size:27px; }
+  #oracle-plain { font-size:18px; }
+}
+@media(max-width:560px) {
+  .atlas-topline { gap:4px; padding:13px 14px; flex-wrap:wrap; }
+  .atlas-navigation { gap:0; }
+  .atlas-view-switch { margin-left:auto; }
+  .atlas-detail .atlas-copy,.atlas-detail[data-view=physics] .atlas-copy { padding:24px 18px 18px; }
+  .atlas-copy h3 { font-size:25px; }
+  #oracle-plain { font-size:16px; }
+  .physics-playback { padding:10px 12px 16px; gap:7px; }
+  .physics-playback .round-control { width:27px; height:27px; flex-shrink:0; }
+  #physics-clock { font-size:8px; }
+  #physics-speed { font-size:10px; padding:5px 1px; }
+  .scene-play-overlay { left:16px; bottom:14px; padding:7px 13px; font-size:10px; }
+  .scene-foot { padding:17px; gap:14px; grid-template-columns:1fr; }
+  .scene-foot .physics-downloads { justify-content:flex-end; }
+  .room-caption>span { min-width:0; text-align:center; }
+}
+
+.scene-workspace { display:grid; grid-template-columns:350px minmax(0,1fr); gap:18px; align-items:stretch; }
+.scene-index { display:flex; flex-direction:column; min-width:0; border:1px solid #d3dfd9; border-radius:9px; background:#f9fbf8; overflow:hidden; }
+.scene-workspace .scene-picker { flex:1; display:grid; grid-template-columns:1fr; grid-template-rows:repeat(15,minmax(39px,1fr)); gap:3px; margin:0; padding:6px; border:0; }
+.scene-workspace .scene-picker button { display:grid; grid-template-columns:20px minmax(0,1fr) 106px; gap:6px; align-items:center; width:100%; padding:5px 8px; min-height:0; border:1px solid transparent; border-radius:5px; background:transparent; box-shadow:none; }
+.scene-workspace .scene-picker button:hover { background:#edf4f0; border-color:#d4e2d8; }
+.scene-workspace .scene-picker button[aria-selected=true] { background:#e3efe8; border-color:#a6c5b6; box-shadow:inset 2px 0 #477c67; }
+.scene-workspace .scene-choice-number { font-size:9px!important; color:#7d9589; margin:0!important; }
+.scene-workspace .scene-choice-name { font:12px/1.4 var(--sans); color:#426052; }
+.scene-workspace [aria-selected=true] .scene-choice-name { color:#264f3d; font-weight:500; }
+.scene-workspace .scene-picker .scene-choice-symbol { display:block; width:106px; height:36px; max-height:none; border:0; border-radius:0; object-fit:contain; background:none; padding:0; opacity:.84; }
+.scene-workspace [aria-selected=true] .scene-choice-symbol { opacity:1; }
+.scene-workspace .atlas-detail { display:flex; flex-direction:column; min-width:0; }
+.scene-workspace .atlas-topline { min-height:54px; padding:10px 16px; gap:8px; }
+.scene-workspace .atlas-navigation { gap:4px; }
+.scene-workspace .atlas-body { flex:1; }
+.scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { padding:21px 22px 15px; }
+.scene-workspace .atlas-copy h3 { font-size:28px; }
+.scene-workspace #oracle-plain { font-size:18px; line-height:1.55; min-height:56px; display:flex; align-items:center; justify-content:center; }
+.scene-workspace .oracle-panel { width:100%; margin-top:8px; }
+.scene-workspace .physics-playback { padding:12px 17px 17px; gap:9px; }
+.scene-workspace .scene-foot { padding:16px 18px; margin-top:auto; }
+#scene-mobile-select { display:none; }
+.atlas-toolbar>span { visibility:hidden; }
+@media(min-width:801px) and (max-width:1150px) {
+  .scene-workspace { grid-template-columns:300px minmax(0,1fr); gap:14px; }
+  .scene-workspace .scene-picker button { grid-template-columns:17px minmax(0,1fr) 86px; padding-inline:5px; gap:5px; }
+  .scene-workspace .scene-picker .scene-choice-symbol { width:86px; height:31px; }
+  .scene-workspace .scene-choice-name { font-size:11px; }
+  .scene-workspace #oracle-plain { font-size:16px; min-height:60px; }
+  .scene-workspace .atlas-copy h3 { font-size:25px; }
+  .scene-workspace .atlas-view-switch button { padding:6px 7px; }
+}
+@media(max-width:800px) {
+  .scene-workspace { grid-template-columns:1fr; gap:14px; }
+  .scene-workspace .scene-picker { display:none; }
+  #scene-mobile-select { display:block; width:100%; border:0; background:#fbfdfa; font:14px var(--sans); color:#365c4a; padding:14px; cursor:pointer; }
+  .scene-workspace #oracle-plain { min-height:0; font-size:17px; }
+  .scene-workspace .atlas-copy h3 { font-size:27px; }
+  .scene-workspace .atlas-body { flex:none; }
+  .scene-workspace .scene-foot { margin-top:0; }
+}
+@media(max-width:560px) {
+  .scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { padding:20px 18px 16px; }
+  .scene-workspace #oracle-plain { font-size:16px; }
+  .scene-workspace .atlas-copy h3 { font-size:25px; }
+  .scene-workspace .physics-playback { padding:10px 12px 16px; gap:7px; }
+}
+
+@media(min-width:801px) {
+  .hero.container { width:calc(100% - 72px); max-width:1240px; grid-template-columns:1fr 1fr; gap:38px; min-height:0; padding-block:28px 24px; }
+  .hero h1 { font-size:clamp(42px,4vw,60px); }
+  .paper-hero-art { margin:0; }
+  .room-stage { max-width:min(100%,calc((100svh - 285px)*1.023)); }
+  .hero .eyebrow { margin-bottom:22px; }
+  .hero-actions { margin-top:22px; }
+  .hero-authors { margin-top:18px; }
+  .atlas-section { padding-block:22px; scroll-margin-top:-14px; }
+  .atlas-section .section-heading { margin-bottom:12px; align-items:center; }
+  .atlas-section .section-heading h2 { font-size:36px; line-height:1.15; }
+  .atlas-section .section-heading .eyebrow { margin-bottom:10px; }
+  .atlas-section .section-heading>p { font-size:12px; line-height:1.7; }
+  .atlas-toolbar { margin:0 0 10px; }
+  .scene-workspace { height:clamp(340px,calc(100svh - 240px),690px); grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px; }
+  .scene-workspace .scene-picker { flex:1; min-height:0; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:5px; padding:6px; }
+  .scene-workspace .scene-picker button { display:flex; flex-direction:column; justify-content:center; position:relative; padding:22px 4px 8px; gap:8px; min-height:0; border-color:#e1e9e3; }
+  .scene-workspace .scene-choice-number { position:absolute; top:8px; left:8px; font-size:8px!important; }
+  .scene-workspace .scene-choice-name { font-size:10.5px; line-height:1.35; text-align:center; min-height:29px; display:flex; align-items:center; justify-content:center; }
+  .scene-workspace .scene-picker .scene-choice-symbol { width:100%; max-width:96px; height:30px; flex-shrink:0; }
+  .scene-workspace .atlas-detail { height:100%; min-height:0; }
+  .scene-workspace .atlas-topline { min-height:36px; padding:6px 10px; gap:4px; flex-shrink:0; }
+  .scene-workspace .atlas-view-switch button { padding:5px 7px; font-size:8px; }
+  .scene-workspace .atlas-navigation { gap:0; }
+  .scene-workspace .atlas-navigation button { font-size:16px; padding:3px 6px; }
+  .scene-workspace .atlas-body { flex:1; min-height:0; }
+  .scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { flex-shrink:0; padding:10px 16px 8px; }
+  .scene-workspace .atlas-copy h3 { font-size:23px; line-height:1.15; }
+  .scene-workspace #oracle-plain { font-size:14px; line-height:1.45; min-height:41px; }
+  .scene-workspace .oracle-panel { margin-top:5px; }
+  .scene-workspace .atlas-visual { flex:1; min-height:0; }
+  .scene-workspace :is(#atlas-physics-view,.scene-physics-view) { height:100%; min-height:0; }
+  .scene-workspace .physics-video-frame { flex:1; aspect-ratio:auto; min-height:0; max-width:none; }
+  .scene-workspace .physics-playback { flex-shrink:0; min-height:40px; padding:7px 10px; gap:7px; }
+  .scene-workspace .physics-playback .round-control { width:25px; height:25px; font-size:11px; }
+  .scene-workspace .scene-foot { flex-shrink:0; padding:10px 12px; gap:12px; min-height:34px; position:relative; }
+  .scene-workspace .scene-foot .physics-downloads { font-size:10px; gap:16px; }
+  .scene-workspace .scene-foot .world-law>summary { font-size:10px; }
+  .scene-workspace .world-law[open] { position:absolute; left:0; right:0; bottom:0; padding:18px!important; background:#fbfdfa; border:1px solid #cfded4; border-radius:8px; box-shadow:0 -10px 35px #264e3822; max-height:min(480px,calc(100svh - 180px)); overflow:auto; z-index:8; }
+  .scene-workspace :is(#atlas-motion-view,.scene-motion-view) { height:100%; }
+  .scene-workspace #atlas-canvas { max-height:100%; }
+  .scene-workspace #atlas-initial-view { min-height:0; }
+  .scene-workspace #atlas-initial-view img { max-height:100%; }
+  .atlas-downloads { margin-top:10px; }
+}
+@media(min-width:801px) and (max-height:760px) {
+  .hero .eyebrow { margin-bottom:15px; }
+  .hero h1 { font-size:42px; }
+  .hero .paper-title { font-size:14px; margin-top:21px; }
+  .hero-explanation { font-size:12px; margin-top:13px; }
+  .hero-actions { margin-top:17px; }
+  .hero-actions .button { padding:11px 14px; font-size:11px; }
+  .hero-authors { font-size:9px; margin-top:13px; }
+  .scene-workspace .scene-picker button { gap:4px; padding-top:18px; }
+  .scene-workspace .scene-choice-name { font-size:10px; }
+  .scene-workspace .scene-picker .scene-choice-symbol { height:26px; }
+  .scene-workspace #oracle-plain { font-size:13px; min-height:38px; }
+}
+@media(min-width:801px) and (max-width:1100px) {
+  .scene-workspace { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
+  .scene-workspace .scene-choice-name { font-size:9.5px; }
+}
+
+.full-rule { width:100%; margin-top:8px; padding:10px 12px; border:1px solid #c5d9ce; border-left:3px solid #558b71; border-radius:6px; background:#edf4ee; text-align:left; }
+.full-rule h4 { margin:0 0 4px; font:600 10px/1.3 var(--sans); color:#325c49; }
+.full-rule #scene-law-text { margin:0; color:#486556; font:11px/1.55 var(--sans); }
+.scene-foot .oracle-measurements>summary { display:none; }
+.scene-foot .oracle-measurements { margin-top:12px; }
+.simple-phase { left:12px; right:auto; pointer-events:none; }
+.physics-view { position:absolute; top:10px; right:12px; z-index:3; width:92px; padding:0; border:1px solid #b6cbbd; border-radius:6px; overflow:hidden; background:#f8fcf9ed; color:#416651; box-shadow:0 2px 8px #2946320b; cursor:pointer; }
+.physics-view:hover { border-color:#54826a; }
+.room-context { position:relative; display:block; aspect-ratio:3/2; }
+.room-context img { width:100%; height:100%; display:block; }
+.focus-rectangle { position:absolute; border:1px solid #4d8268; background:#58896915; }
+.view-label { display:block; padding:4px 7px; font:10px/1.2 var(--sans); }
+[data-framing=room] .room-context { display:none; }
+[data-framing=room] .physics-view { width:auto; }
+.physics-video-frame[data-framing=detail] { aspect-ratio:3/2; }
+.physics-video-frame:fullscreen .physics-view { top:20px; right:20px; }
+@media(min-width:801px) {
+  .scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { padding:10px 14px; }
+  .scene-workspace .full-rule { min-height:70px; display:flex; flex-direction:column; justify-content:center; }
+  .scene-workspace #oracle-plain { min-height:30px; }
+  .scene-workspace .physics-video-frame[data-framing] { aspect-ratio:auto; }
+  .scene-workspace .scene-foot { padding-block:8px; }
+}
+@media(max-width:800px) {
+  .full-rule { margin-top:12px; }
+  .full-rule #scene-law-text { font-size:12px; }
+  .physics-view { width:76px; top:8px; right:8px; }
+  .view-label { font-size:9px; }
+}
+
+.scene-workspace .atlas-copy { display:flex; flex-direction:column; }
+.scene-workspace .atlas-trigger,.scene-workspace .atlas-observation,.scene-workspace #atlas-evidence { display:none; }
+.scene-workspace .atlas-controls { margin:0; padding:0; border:0; background:none; max-width:none; display:flex; align-items:center; gap:15px; }
+.scene-workspace .atlas-controls>label { margin:0; font-size:10px; color:#567461; }
+.scene-workspace .atlas-controls>select,.scene-workspace .atlas-range { flex:1; min-width:0; }
+.scene-workspace .atlas-controls>select { width:auto; padding:4px 8px; font-size:11px; }
+.scene-workspace .atlas-detail[data-view=motion] .scene-foot { display:block; }
+.scene-workspace .atlas-detail[data-view=initial] .scene-foot { display:flex; justify-content:flex-end; align-items:center; }
+.original-download { font-size:11px; color:#567b64; }
+.original-caption { flex-shrink:0; margin:0; padding:12px 16px; font:10px/1.4 var(--sans); color:#748b7b; background:#f5f8f7; }
+.scene-workspace :is(#atlas-motion-view,.scene-motion-view),.scene-workspace #atlas-initial-view { background:#f5f8f7; overflow:hidden; }
+.scene-workspace #atlas-initial-view .image-label { display:none; }
+.scene-workspace .atlas-scene-readout { bottom:10px; left:16px; gap:3px; }
+.scene-workspace .atlas-scene-readout>strong { font-size:18px; }
+.scene-workspace .atlas-illustration-label { top:10px; left:16px; }
+@media(min-width:801px) {
+  .scene-workspace { position:relative; }
+  .scene-workspace .scene-foot { position:static; }
+  .scene-workspace .world-law[open] { left:0; right:auto; bottom:0; width:calc((100% - 14px)/2.3); max-height:100%; }
+  .scene-workspace .scene-foot { height:42px; min-height:42px; padding:8px 12px; }
+  .scene-workspace .atlas-playback,.scene-workspace .original-caption { height:40px; padding:7px 10px; border:0; }
+  .scene-workspace .atlas-playback .round-control { width:25px; height:25px; font-size:11px; }
+  .scene-workspace :is(#atlas-motion-view,.scene-motion-view),.scene-workspace #atlas-initial-view { flex:1; height:auto; min-height:0; }
+  .scene-workspace #atlas-canvas,.scene-workspace #atlas-initial-view>img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:contain; }
+}
+@media(min-width:801px) and (max-width:1100px) {
+  .scene-workspace .world-law[open] { width:calc((100% - 14px)/2.12); }
+}
+@media(max-width:800px) {
+  .atlas-section { padding-block:20px; }
+  .atlas-section .section-heading { margin-bottom:12px; }
+  .atlas-section .section-heading h2 { font-size:28px; line-height:1.2; }
+  .atlas-section .section-heading .eyebrow { margin-bottom:12px; }
+  .atlas-section .section-heading>p { display:none; }
+  .atlas-toolbar { margin-bottom:12px; }
+  .scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { padding:14px 16px; }
+  .scene-workspace .atlas-copy h3 { font-size:24px; }
+  .scene-workspace #oracle-plain { font-size:15px; line-height:1.5; }
+  .full-rule #scene-law-text { font-size:11px; }
+  .scene-workspace .scene-foot { padding:12px; grid-template-columns:1fr auto; }
+}
+
+.physics-video-frame { overflow:hidden; }
+.physics-media { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; }
+.physics-room-background { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+.physics-media>video { z-index:1; }
+.physics-media>.studio-poster { z-index:2; }
+.physics-video-frame .physics-media>video,.physics-video-frame .physics-media>.studio-poster { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:fill; aspect-ratio:auto; }
+.physics-video-frame[data-framing=detail] { cursor:grab; touch-action:none; }
+.physics-video-frame[data-framing=detail] .physics-media { will-change:transform; }
+.physics-video-frame.is-panning { cursor:grabbing; user-select:none; }
+.physics-video-frame:focus-visible { outline:2px solid #6f9a83; outline-offset:-3px; }
+.scene-zoom-tools { position:absolute; left:12px; top:10px; z-index:4; cursor:default; }
+.scene-zoom-buttons { display:inline-flex; border:1px solid #b6cbbd; border-radius:6px; background:#f8fcf9ed; overflow:hidden; }
+.scene-zoom-buttons button { min-width:30px; height:30px; padding:0 8px; color:#416651; font:16px var(--sans); }
+.scene-zoom-buttons #scene-zoom-reset { font-size:11px; min-width:48px; border-inline:1px solid #d4e1d8; }
+.scene-zoom-buttons button:hover { background:#e5efe8; }
+.scene-zoom-buttons button:disabled { opacity:.35; cursor:default; }
+#scene-zoom-hint { display:block; margin-top:4px; font:10px/1.3 var(--sans); color:#476955; padding:3px 5px; background:#f8fcf9d9; border-radius:3px; }
+[data-framing=detail] .simple-phase { top:77px; font-size:10px; }
+:is(#atlas-physics-view,.scene-physics-view):fullscreen { width:100vw; height:100dvh; max-width:none; display:flex; flex-direction:column; background:#f5f8f7; }
+:is(#atlas-physics-view,.scene-physics-view):fullscreen .physics-video-frame { flex:1; min-height:0; width:100%; max-width:none; aspect-ratio:auto; }
+:is(#atlas-physics-view,.scene-physics-view):fullscreen .physics-playback { flex-shrink:0; height:52px; padding:10px 20px; }
+@media(hover:none) {
+  .scene-zoom-buttons button { min-width:38px; height:36px; }
+}
+
+.scene-workspace .atlas-navigation { margin-left:0; }
+
+
+.scene-workspace #atlas-canvas,.scene-workspace .atlas-scene-readout,.scene-workspace .atlas-illustration-label,.scene-workspace .atlas-playback,.scene-workspace #atlas-controls { display:none!important; }
+.scene-live-stage { position:absolute; inset:0; overflow:hidden; background:#f5f8f7; touch-action:none; }
+.scene-live-poster { width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.scene-live-stage .room-canvas { width:100%; height:100%; }
+.room-view-tools { position:absolute; z-index:3; top:10px; right:10px; display:flex; overflow:hidden; border:1px solid #bfd2c7; border-radius:7px; background:#fbfdfaee; }
+.room-view-tools button { min-width:36px; height:36px; padding:0 10px; color:#456753; font:16px var(--sans); }
+.room-view-tools button + button { border-left:1px solid #dce5db; }
+.room-view-tools [data-room-zoom=fit] { font-size:12px; }
+.room-view-tools .room-wheel-toggle { display:inline-flex; align-items:center; gap:7px; font-size:11px; }
+.room-wheel-state { min-width:23px; padding:2px 4px; border-radius:4px; background:#e8eeeb; color:#62796b; font:600 10px var(--sans); }
+.room-wheel-toggle[aria-checked=true] .room-wheel-state { background:#2d6c57; color:white; }
+.room-view-tools button:hover { background:#e5efe8; }
+.room-view-tools button:focus-visible { outline:2px solid #387f68; outline-offset:-3px; }
+.room-view-tools button:disabled { opacity:.4; cursor:default; }
+@media(pointer:coarse) { .room-view-tools button { min-width:44px; height:44px; } }
+.scene-live-playback { height:40px; min-height:40px; flex-shrink:0; display:flex; align-items:center; padding:7px 10px; gap:9px; background:#f5f8f7; }
+.scene-live-playback .round-control { width:25px; height:25px; flex-shrink:0; }
+.scene-live-hint { flex:1; min-width:0; font:11px/1.25 var(--sans); color:#577664; }
+.scene-live-clock { font:10px var(--sans); font-variant-numeric:tabular-nums; color:#748b7b; white-space:nowrap; }
+.scene-live-controls { display:flex; justify-content:center; width:100%; }
+.scene-live-controls .room-tools { padding:0; border:0; background:none; }
+.scene-live-controls button { font:11px var(--sans); padding:5px 14px; border-radius:5px; color:#4d7060; }
+.scene-workspace .atlas-detail[data-view=motion] .scene-foot { display:flex; align-items:center; }
+.atlas-visual:fullscreen { width:100vw; height:100dvh; display:flex; flex-direction:column; background:#f5f8f7; }
+.atlas-visual:fullscreen :is(#atlas-motion-view,.scene-motion-view) { flex:1; min-height:0; height:auto; }
+.atlas-visual:fullscreen .scene-live-playback { height:48px; }
+@media(max-width:800px) {
+  .scene-workspace :is(#atlas-motion-view,.scene-motion-view) { height:auto; min-height:0; aspect-ratio:3/2; flex:none; }
+  .scene-workspace .atlas-visual:fullscreen :is(#atlas-motion-view,.scene-motion-view) { flex:1; aspect-ratio:auto; }
+  .scene-live-hint { font-size:9px; }
+}
+.scene-live-controls.fullscreen-controls { flex-shrink:0; height:42px; align-items:center; border-top:1px solid #dce5db; background:#fbfcfa; }
+.scene-workspace .physics-playback,.scene-workspace .scene-live-playback { height:42px; min-height:42px; padding:7px 10px; }
+#physics-speed,.scene-live-speed { height:28px; font:11px var(--sans); padding:3px 4px; border:1px solid #ccd9d1; border-radius:5px; background:#fbfdfa; color:#456753; cursor:pointer; }
+.atlas-visual:fullscreen .scene-live-playback,:is(#atlas-physics-view,.scene-physics-view):fullscreen .physics-playback { height:52px; min-height:52px; padding:10px 20px; }
+.atlas-visual:fullscreen .scene-live-controls.fullscreen-controls { width:auto; height:auto; border:0; background:none; margin-right:auto; }
+@media(max-width:560px) {
+  .scene-live-controls.fullscreen-controls button { padding-inline:8px; }
+}
+.atlas-toolbar { justify-content:flex-end; gap:20px; }
+.atlas-toolbar>a { padding:6px 0; font:10px/1.5 var(--sans); color:#577562; }
+.atlas-toolbar>a:hover { color:#285442; }
+.scene-workspace .scene-foot.has-speed-readout { grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; }
+.scene-speed-readout { display:flex; align-items:center; justify-content:center; gap:12px; white-space:nowrap; font:11px var(--sans); font-variant-numeric:tabular-nums; }
+.speed-caption { color:#728b7b; font-size:10px; }
+.scene-speed-readout>span:not(.speed-caption) { display:flex; align-items:center; gap:5px; }
+.scene-speed-readout i { width:5px; height:5px; border-radius:50%; background:currentColor; }
+.speed-red { color:#b3594b; }
+.speed-blue { color:#416f9e; }
+:is(#atlas-physics-view,.scene-physics-view):fullscreen .scene-speed-readout { margin-inline:5px; }
+@media(max-width:560px) {
+  .scene-workspace .scene-foot.has-speed-readout { padding:10px; gap:8px; }
+  .scene-speed-readout { gap:7px; font-size:10px; }
+  .speed-caption { max-width:38px; white-space:normal; text-align:center; font-size:9px; line-height:1.1; }
+  .scene-workspace .scene-foot.has-speed-readout .physics-downloads { gap:9px; font-size:9px; }
+  :is(#atlas-physics-view,.scene-physics-view).has-speed-readout:fullscreen #physics-clock { display:none; }
+}
+
+@media(min-width:801px) {
+  .scene-workspace { grid-template-columns:clamp(250px,24vw,300px) minmax(0,1fr); gap:8px; }
+  .scene-workspace .scene-index { align-self:stretch; height:100%; min-height:0; }
+  .scene-workspace .scene-picker { flex:1; min-height:0; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr)); gap:4px; padding:4px; }
+  .scene-workspace .scene-picker button { padding:16px 4px 6px; gap:2px; }
+  .scene-workspace .scene-choice-number { top:6px; left:6px; }
+  .scene-workspace .scene-choice-name { font-size:10px; line-height:1.3; min-height:28px; overflow-wrap:anywhere; }
+  .scene-workspace .scene-picker .scene-choice-symbol { height:22px; }
+  .scene-workspace .world-law[open] { width:clamp(250px,24vw,300px); }
+}
+@media(min-width:1100px) {
+  .scene-workspace .atlas-topline { position:absolute; left:calc(clamp(250px,24vw,300px) + 18px); right:10px; top:13px; min-height:0; padding:0; border:0; background:none; z-index:2; pointer-events:none; }
+  .scene-workspace .atlas-topline button { pointer-events:auto; }
+  .scene-workspace .atlas-copy,.scene-workspace .atlas-detail[data-view=physics] .atlas-copy { padding:16px 16px 12px; }
+  .scene-workspace .atlas-copy h3 { max-width:calc(100% - 200px); }
+}
+@media(min-width:801px) and (max-width:1100px) {
+  .scene-workspace .scene-choice-name { font-size:9px; }
+}
+@media(min-width:801px) and (max-height:700px) {
+  .scene-workspace .scene-picker button { padding:13px 4px 4px; }
+  .scene-workspace .scene-choice-name { min-height:23px; font-size:9px; }
+  .scene-workspace .scene-picker .scene-choice-symbol { height:18px; }
+}
+
+.scene-workspace .atlas-view-switch { padding:0; gap:18px; border:0; background:none; margin-left:auto; }
+.scene-workspace .atlas-view-switch button { font:600 12px/1.3 var(--sans); padding:7px 0; color:#6b8173; border-radius:0; border-bottom:2px solid transparent; }
+.scene-workspace .atlas-view-switch button[aria-pressed=true] { background:none; color:#315d47; border-bottom-color:#315d47; box-shadow:none; }
+.analysis-formula { flex-shrink:0; min-height:52px; padding:9px 14px; color:#365d49; background:#f1f6ef; text-align:center; }
+.typeset-rule { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 28px; }
+.typeset-rule .formula-part { display:inline-flex; align-items:center; gap:10px; max-width:100%; }
+.typeset-rule math { font-family:'STIX Two Math',math; font-size:22px; font-weight:400; line-height:1.3; letter-spacing:normal; math-style:normal; }
+.formula-label { font:500 10px/1.3 var(--sans); letter-spacing:.01em; color:#6d8075; }
+.formula-red { color:#a74f40; }
+.formula-blue { color:#456d96; }
+#oracle-formula.typeset-rule { padding:12px 0 4px; overflow-wrap:normal; }
+.full-rule #scene-law-text { font:12px/1.95 var(--sans); }
+.inline-rule-math { font-family:'STIX Two Math',math; font-size:1.24em; font-weight:400; letter-spacing:normal; math-style:normal; }
+
+.scene-foot .physics-readout { padding:14px 0 2px; }
+.physics-readout #physics-sample-label { font:11px/1.5 var(--sans); color:#647d6c; letter-spacing:0; margin-bottom:10px; }
+.measurement-heading { margin:0 0 7px; font:500 12px/1.5 var(--sans); color:#365d49; }
+.measurement-note { margin:8px 0 0; font:11px/1.5 var(--sans); color:#6b8172; }
+#physics-values { display:flex; flex-direction:column; gap:0; }
+#physics-values>div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:baseline; padding:8px 0; border-bottom:1px solid #e0e9df; }
+#physics-values span,#physics-values strong { font:400 12px/1.5 var(--sans); letter-spacing:0; color:#486556; }
+#physics-values strong { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; max-width:145px; }
+@media(max-width:500px) {
+  .typeset-rule { gap:7px 16px; }
+  .typeset-rule math { font-size:20px; }
+  .typeset-rule .formula-part { gap:8px; }
+}
+.scene-workspace .atlas-detail[data-view=analysis] .scene-live-stage { display:none; }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-canvas { display:block!important; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout { display:flex!important; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-illustration-label { display:block!important; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-playback { display:flex!important; flex-shrink:0; height:48px; gap:8px; padding:10px 14px; }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-controls { display:flex!important; flex:1; }
+.scene-workspace .atlas-playback #atlas-controls { min-width:0; margin-right:14px; }
+.scene-workspace .atlas-playback #atlas-progress,.scene-workspace .atlas-playback #atlas-time { display:none; }
+.scene-workspace .atlas-navigation { display:none; }
+.scene-foot .world-law .physics-downloads { padding-top:14px; }
+#analysis-formula #analysis-model-note { flex-basis:100%; margin:0; padding:0; border:0; font:11px/1.4 var(--sans); color:#6b8173; text-align:left; }
+.scene-workspace .atlas-detail[data-view=analysis] .scene-foot { display:none; }
+.atlas-visual:fullscreen .atlas-playback #atlas-controls { max-width:none; }
+@media(max-width:800px) {
+  .scene-workspace .atlas-view-switch button { font-size:11px; }
+  .atlas-visual:fullscreen .atlas-playback #atlas-progress,.atlas-visual:fullscreen .atlas-playback #atlas-time { display:none; }
+}
+
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout { position:static; flex-shrink:0; flex-direction:row; align-items:center; justify-content:space-between; gap:14px; min-height:40px; padding:9px 14px; background:#eef5f0; border-top:1px solid #dbe7de; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout>span,
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout>strong { font:400 12px/1.4 var(--sans); letter-spacing:0; color:#486957; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout>strong { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-controls { gap:12px; }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-controls>label { font:500 11px/1.4 var(--sans); }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-controls select { font-size:12px; }
+.scene-workspace .atlas-detail[data-view=analysis] #atlas-parameter-value { font:500 11px/1.4 var(--sans); font-variant-numeric:tabular-nums; }
+@media(min-width:1100px) { .scene-workspace .atlas-copy h3 { max-width:calc(100% - 260px); } }
+@media(max-width:800px) {
+  .scene-workspace .atlas-detail[data-view=analysis] .atlas-playback { display:grid!important; grid-template-columns:minmax(0,1fr) repeat(3,28px); height:auto; min-height:72px; padding:10px; gap:6px; }
+  .scene-workspace .atlas-playback #atlas-controls { margin-right:3px; }
+  .scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout { padding:8px 10px; gap:10px; }
+  .scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout>span,
+  .scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout>strong { font-size:11px; }
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-controls { display:contents!important; }
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-controls>label { grid-column:1; grid-row:1; }
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-controls>select,
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-controls>.atlas-range { grid-column:1/-1; grid-row:2; }
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-play { grid-column:2; grid-row:1; }
+  .scene-workspace .atlas-detail[data-view=analysis] #atlas-reset { grid-column:3; grid-row:1; }
+  .scene-workspace .atlas-detail[data-view=analysis] #analysis-fullscreen { grid-column:4; grid-row:1; }
+}
+
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-visual { display:grid; grid-template-columns:minmax(0,1fr) 250px; grid-template-rows:auto minmax(0,1fr) auto auto; }
+.scene-workspace .atlas-detail[data-view=analysis] #analysis-formula { grid-column:1; grid-row:1; min-width:0; }
+.scene-workspace .atlas-detail[data-view=analysis] :is(#atlas-motion-view,.scene-motion-view) { grid-column:1; grid-row:2; height:auto; width:100%; min-height:0; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-scene-readout { grid-column:1; grid-row:3; }
+.scene-workspace .atlas-detail[data-view=analysis] .atlas-playback { grid-column:1; grid-row:4; }
+.scene-workspace .atlas-detail[data-view=analysis] #scene-law { grid-column:2; grid-row:1/-1; min-width:0; min-height:0; margin:0; padding:16px; overflow-y:auto; scrollbar-width:thin; border:0; border-left:1px solid #e0e8e1; background:#fbfdf9; }
+#scene-law .full-rule { margin:0; padding:0; min-height:0; border:0; background:none; }
+#scene-law #oracle-formula,#scene-law .physics-readout { display:none; }
+#scene-law .oracle-measurements { margin:0; padding:0; border:0; border-radius:0; background:none; }
+#scene-law .oracle-chart { margin-top:18px; padding:14px 0 0; border:0; border-top:1px solid #e0e8e1; background:none; }
+#scene-law .oracle-chart>div { align-items:flex-start; flex-direction:column; gap:6px; }
+#scene-law #oracle-signal { font:500 11px/1.5 var(--sans); color:#486556; }
+#scene-law #oracle-chart-legend { display:flex; flex-wrap:wrap; gap:4px 12px; font:10px/1.5 var(--sans); }
+#scene-law #oracle-chart { display:block; margin-top:8px; }
+#scene-law .physics-downloads { margin-top:16px; padding:0; gap:10px; font-size:10px; }
+#atlas-canvas { cursor:pointer; }
+#atlas-canvas:focus { outline:none; }
+#atlas-canvas[data-gesture=height],#atlas-canvas[data-gesture=strength],#atlas-canvas[data-gesture=direction] { touch-action:none; }
+#atlas-canvas path,#atlas-canvas polygon,#atlas-canvas polyline,#atlas-canvas ellipse,#atlas-canvas text { pointer-events:none; }
+.model-hit { fill:transparent; stroke:transparent; pointer-events:all; }
+#atlas-canvas[data-gesture=height] .model-hit,#atlas-canvas[data-gesture=strength] .model-hit,#atlas-canvas[data-gesture=direction] .model-hit { cursor:grab; touch-action:none; }
+#atlas-canvas .model-object:hover .model-hit { stroke:#79a68a; stroke-width:1.2; stroke-dasharray:3 3; }
+#atlas-canvas.is-adjusting,#atlas-canvas.is-adjusting .model-hit { cursor:grabbing; }
+.physics-video-frame[data-framing=room] ~ .scene-motion-key { display:none; }
+.scene-live-playback .scene-live-controls { width:auto; flex-shrink:0; }
+.scene-live-playback .scene-live-controls button { padding:5px 9px; }
+@media(max-width:1100px) {
+  .scene-workspace .atlas-detail[data-view=analysis] .atlas-visual { display:flex; overflow-y:auto; }
+  .scene-workspace .atlas-detail[data-view=analysis] :is(#atlas-motion-view,.scene-motion-view) { flex:0 0 260px; height:260px; }
+  .scene-workspace .atlas-detail[data-view=analysis] #scene-law { overflow:visible; flex-shrink:0; border-left:0; border-top:1px solid #e0e8e1; }
+}
+@media(max-width:800px) {
+  .scene-live-playback .scene-live-clock { display:none; }
+  .scene-live-playback .scene-live-hint { display:block; flex:0 0 100%; order:1; font-size:11px; line-height:1.4; }
+  .scene-live-playback .scene-live-controls { flex:1; justify-content:flex-start; }
+  .scene-live-playback .scene-live-controls button { padding:5px 7px; }
+  .scene-workspace .scene-live-playback,.atlas-visual:fullscreen .scene-live-playback { flex-wrap:wrap; gap:5px; height:auto; min-height:62px; }
+}

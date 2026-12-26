@@ -1,0 +1,78 @@
+
+#main > .chapter { position:relative; border-top:0; scroll-margin-top:24px; }
+#main > .chapter::before { content:''; position:absolute; top:0; left:50%; width:calc(100% - 64px); max-width:1040px; height:1px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,#becfc2) left center / calc(50% - 14px) 1px no-repeat,linear-gradient(90deg,#becfc2,transparent) right center / calc(50% - 14px) 1px no-repeat; pointer-events:none; }
+#main > .chapter::after { content:''; position:absolute; top:-3px; left:50%; width:6px; height:6px; border:1px solid #9db6a4; transform:translateX(-50%) rotate(45deg); pointer-events:none; }
+#main > :is(#worlds,#framework,#results,#controlled,#evolution).chapter { border-block:0; background:var(--paper); }
+#main > .chapter.section,#main > .chapter > .section { padding-block:64px; }
+#main .chapter-heading {
+  display:block;
+  margin:0 auto 30px;
+  text-align:center;
+}
+#main .chapter-heading h2 {
+  margin:0;
+  font:600 36px/1.2 var(--sans);
+  letter-spacing:-.035em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+#main .chapter-heading .section-number {
+  display:inline-block;
+  margin-right:15px;
+  font:500 16px/1 var(--sans);
+  letter-spacing:.04em;
+  vertical-align:middle;
+  color:var(--teal);
+}
+#main .chapter-heading > button { margin-top:18px; font-size:14px; }
+#main > #worlds.chapter { padding-block:40px 64px; }
+#main > #framework.chapter > .section { padding-top:56px; }
+#worlds .chapter-heading { margin-bottom:24px; }
+#main > #controlled.chapter { padding-block:24px; }
+#main #controlled .chapter-heading { margin-bottom:12px; }
+.site-header nav { gap:24px; font-size:13px; font-weight:500; }
+
+
+.results-axis { font-size:12px; }
+.result-model-name { font-size:13px; }
+.result-row-value { font-size:12px; }
+.result-score dt,.result-behavior-heading,.result-behavior > div,.result-scene-heading,.result-control { font-size:12px; }
+.result-control > span:last-child { font-size:11px; }
+.evolution-origin { font-size:15px; }
+.evolution-demo p,.evo-rule-details p { font-size:14px; line-height:1.7; }
+.evolution-demo figcaption > span { font-size:12px; }
+.fw-detail-body > p { font-size:14px; line-height:1.65; }
+
+@media(min-width:801px) {
+  #worlds .scene-workspace { height:clamp(340px,calc(100svh - 260px),690px); }
+  #scene-picker .scene-choice-name { font-size:12px; }
+  #scene-picker button { gap:5px; }
+}
+@media(max-width:1080px) {
+  .site-header nav { gap:15px; font-size:12px; }
+  #scene-picker .scene-choice-name { font-size:10.5px; }
+}
+@media(max-width:900px) {
+  .site-header nav { display:none; }
+}
+@media(max-width:800px) {
+  #main > .chapter.section,#main > .chapter > .section { padding-block:44px; }
+  #main > #worlds.chapter { padding-bottom:44px; }
+  #main > #framework.chapter > .section { padding-top:40px; }
+  #main .chapter-heading { margin-bottom:26px; }
+  #main .chapter-heading h2 { font-size:30px; line-height:1.25; }
+  #main .chapter-heading .section-number { font-size:14px; margin-right:10px; }
+}
+@media(max-width:560px) {
+  #main > #controlled.chapter { padding-block:24px; }
+  #main .chapter-heading h2 { font-size:28px; }
+  #main .chapter-heading .section-number { font-size:13px; margin-right:8px; }
+}
+
+#main > :is(#worlds,#controlled).chapter.section,
+#main > :is(#framework,#results,#evolution).chapter > .section { padding-block:40px; }
+@media(max-width:800px) {
+  #main > :is(#worlds,#controlled).chapter.section,
+  #main > :is(#framework,#results,#evolution).chapter > .section { padding-block:32px; }
+  #main > .chapter::before { width:calc(100% - 40px); }
+}
